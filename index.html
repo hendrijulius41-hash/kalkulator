@@ -800,56 +800,7 @@
             .reference-full { margin-top: 2px; }
         }
 
-            /* Pratinjau surat asli sebelum proses cetak PDF. */
-        #offerLetter { display:none; }
-        body.offer-preview-active #offerLetter {
-            display:block; width:min(900px,calc(100% - 32px)); margin:14px auto 28px;
-            padding:34px 42px; border:1px solid #e1e7ee; border-radius:12px;
-            background:#fff; color:#111; box-shadow:var(--shadow);
-            font-family:Arial,Helvetica,sans-serif; font-size:11pt; line-height:1.55;
-        }
-        body.offer-preview-active #offerPreviewActions {
-            display:flex; max-width:900px; margin:22px auto 10px; padding:14px 18px;
-            align-items:center; justify-content:space-between; gap:14px;
-            background:#fff; border:1px solid var(--border-light); border-radius:12px;
-            box-shadow:var(--shadow);
-        }
-        body.offer-preview-active #offerPreviewActions[hidden] { display:none !important; }
-        .offer-preview-heading { display:flex; flex-direction:column; gap:3px; }
-        .offer-preview-heading strong { color:#14263d; }
-        .offer-preview-heading span { color:#64748b; font-size:.8rem; }
-        .offer-preview-buttons { display:flex; flex-wrap:wrap; gap:8px; }
-        body.offer-preview-active #offerLetter .offer-head { margin-bottom:25px; }
-        body.offer-preview-active #offerLetter .offer-premium-table { width:100%; }
-        @media(max-width:700px) {
-            body.offer-preview-active #offerPreviewActions { margin:14px 12px 8px; padding:13px; flex-direction:column; align-items:stretch; }
-            .offer-preview-buttons { display:grid; grid-template-columns:1fr; }
-            body.offer-preview-active #offerLetter { width:calc(100% - 20px); margin:10px auto 22px; padding:22px 18px; font-size:10pt; }
-            body.offer-preview-active #offerLetter .offer-info td:first-child { width:40%; }
-        }
-        @media print {
-            body.print-offer { background:#fff !important; padding:0 !important; }
-            body.print-offer > header,
-            body.print-offer > main,
-            body.print-offer > #toast,
-            body.print-offer > #offerPreviewActions,
-            body.print-offer > #mobilePremiumBar { display:none !important; }
-            body.print-offer #offerLetter {
-                display:block !important; width:100% !important; max-width:none !important;
-                margin:0 !important; padding:0 !important; border:0 !important;
-                border-radius:0 !important; box-shadow:none !important;
-                background:#fff !important; color:#111 !important;
-                font-family:Arial,Helvetica,sans-serif !important; font-size:11pt !important;
-                line-height:1.55 !important;
-            }
-            body.print-offer #offerLetter * { visibility:visible !important; }
-            body.print-offer #offerLetter .offer-option { break-after:page; page-break-after:always; }
-            body.print-offer #offerLetter .offer-option:last-child { break-after:auto; page-break-after:auto; }
-            body.print-offer #offerLetter .offer-premium-table,
-            body.print-offer #offerLetter .offer-signatures { break-inside:avoid; page-break-inside:avoid; }
-            @page { size:A4; margin:12mm; }
-        }
-
+    
     </style>
 </head>
 <body>
@@ -1407,7 +1358,7 @@
                             <button type="button" class="btn btn-primary" onclick="generateOfferLetter()">
                                 📄 Generate Surat Penawaran
                             </button>
-                            <button type="button" class="btn btn-outline" onclick="printOfferPreview()">
+                            <button type="button" class="btn btn-outline" onclick="generateOfferLetter()">
                                 🖨️ Cetak Surat / Simpan PDF
                             </button>
                         </div>
@@ -1453,17 +1404,6 @@
             </section>
 
     </main>
-
-    <div id="offerPreviewActions" class="offer-preview-actions no-print" hidden>
-        <div class="offer-preview-heading">
-            <strong>Pratinjau Surat Penawaran</strong>
-            <span>Periksa format dan isi surat sebelum menyimpan PDF.</span>
-        </div>
-        <div class="offer-preview-buttons">
-            <button type="button" class="btn btn-outline" onclick="closeOfferPreview()">Kembali ke Kalkulator</button>
-            <button type="button" class="btn btn-primary" onclick="printOfferPreview()">Cetak / Simpan PDF</button>
-        </div>
-    </div>
 
     <!-- SURAT PENAWARAN: hanya ditampilkan saat cetak surat -->
     <section id="offerLetter" aria-label="Surat Penawaran Asuransi">
@@ -2015,376 +1955,85 @@
             return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
         }
 
-        function ensureOfferLetterTemplate() {
-            const base = document.getElementById('offerLetter');
-            if (!base) throw new Error('Template surat penawaran tidak ditemukan.');
-            if (!window.offerLetterTemplateHTML) window.offerLetterTemplateHTML = base.innerHTML;
-            base.innerHTML = window.offerLetterTemplateHTML;
-            return base;
-        }
-
-        function showOfferPreview() {
-            const base = document.getElementById('offerLetter');
-            if (!base) throw new Error('Template surat penawaran tidak ditemukan.');
-            document.body.classList.remove('print-offer');
-            document.body.classList.add('offer-preview-active');
-            const actions = document.getElementById('offerPreviewActions');
-            if (actions) actions.hidden = false;
-            window.setTimeout(() => base.scrollIntoView({behavior:'smooth',block:'start'}), 80);
-            showToast('Pratinjau surat berhasil dibuat. Tekan Cetak / Simpan PDF untuk menyimpan.');
-        }
-
-        function closeOfferPreview() {
-            document.body.classList.remove('offer-preview-active','print-offer');
-            const actions = document.getElementById('offerPreviewActions');
-            if (actions) actions.hidden = true;
-            window.scrollTo({top:0,behavior:'smooth'});
-        }
-
-        function printOfferPreview() {
-            const base = document.getElementById('offerLetter');
-            if (!base || !document.body.classList.contains('offer-preview-active')) {
-                generateOfferLetter();
-                return;
-            }
-            document.body.classList.add('print-offer');
-            let finished = false;
-            const finish = () => {
-                if (finished) return;
-                finished = true;
-                document.body.classList.remove('print-offer');
-                window.removeEventListener('afterprint',finish);
-            };
-            window.addEventListener('afterprint',finish,{once:true});
-            try {
-                window.focus();
-                window.print();
-                window.setTimeout(finish,120000);
-            } catch(error) {
-                finish();
-                showToast('Surat sudah tampil. Gunakan menu Chrome lalu pilih Cetak untuk menyimpan PDF.');
-            }
-        }
-
-        function buildOfferLetterPreview() {
-            calculateAll();
-            const options = collectOfferOptions();
-            if (options.length > 1) { printMultipleOfferLetters(options); return; }
-            const d = window.currentOfferData;
-            if (!d || !d.up) { showToast('Masukkan harga pertanggungan terlebih dahulu.'); return; }
-            ensureOfferLetterTemplate();
-            const today = new Date();
-            const dateText = d.offerDate.trim() || today.toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
-            document.getElementById('offerDateLine').textContent = `${escapeOfferText(d.offerCity)}, ${escapeOfferText(dateText)}`;
-            const recipient = d.offerRecipient.trim();
-            document.getElementById('offerRecipientLine').textContent = recipient ? `${d.offerRecipientTitle} ${recipient}` : 'Calon Tertanggung';
-            document.getElementById('offerVehicle').textContent = d.clientCar || '-';
-            document.getElementById('offerUP').textContent = `${formatRupiah(d.up)},-`;
-            document.getElementById('offerCoverage').textContent = d.coverageType === 'COMPREHENSIVE' ? 'Simas Mobil Jaminan Comprehensive' : 'Simas Mobil Jaminan Total Loss Only (TLO)';
-            // Pada surat penawaran, loading usia digabung ke rate total agar tidak
-            // ditampilkan sebagai penjabaran terpisah.
-            const ageLoadingItem = d.ridersSummary.find(r => r.title === 'Loading Usia Kendaraan');
-            const ageLoadingPremium = ageLoadingItem ? ageLoadingItem.premi : 0;
-            const offerTotalRate = d.selectedBaseRate + (d.up > 0 ? (ageLoadingPremium / d.up) * 100 : 0);
-            const offerBasePremium = d.basePremi + ageLoadingPremium;
-            document.getElementById('offerRate').textContent = formatPercent(offerTotalRate);
-            document.getElementById('offerContact').textContent = d.offerPhone || '-';
-            document.getElementById('offerSignerLine').textContent = d.offerSigner || 'Petugas';
-
-            const guarantees = ['Comprehensive'.replace('Comprehensive', d.coverageType === 'COMPREHENSIVE' ? 'Comprehensive' : 'Total Loss Only (TLO)')];
-            d.ridersSummary.forEach(r => guarantees.push(r.title + (r.title.includes('TJH') ? ` (${r.desc})` : '')));
-            if (d.chkBanjir || d.chkGempa) guarantees.push('Risiko sendiri perluasan Banjir / Gempa: 10% dari klaim yang disetujui, minimum Rp 500.000,- per kejadian.');
-            document.getElementById('offerGuarantees').innerHTML = guarantees.map(x => `<li>${escapeOfferText(x)}</li>`).join('');
-
-            const rows = [];
-            rows.push(`<tr><td>${d.coverageType === 'COMPREHENSIVE' ? 'Comprehensive' : 'Total Loss Only (TLO)'}</td><td>:</td><td>${formatPercent(offerTotalRate)} × ${formatRupiah(d.up)}</td><td>= ${formatRupiah(offerBasePremium)}</td></tr>`);
-            d.ridersSummary.filter(r => r.title !== 'Loading Usia Kendaraan').forEach(r => {
-                const detail = r.desc || '';
-                rows.push(`<tr><td>${escapeOfferText(r.title)}</td><td>:</td><td>${escapeOfferText(detail)}</td><td>= ${formatRupiah(r.premi)}</td></tr>`);
-            });
-            document.getElementById('offerPremiumRows').innerHTML = rows.join('');
-            const totals = [];
-            totals.push(`<tr class="offer-total"><td colspan="3">Total Premi Sebelum biaya admin</td><td>= ${formatRupiah(d.subtotal)}</td></tr>`);
-            if (d.discountPct > 0) totals.push(`<tr><td colspan="3">Diskon (${d.discountPct.toLocaleString('id-ID')}%)</td><td>= - ${formatRupiah(d.discountAmount)}</td></tr>`);
-            if (d.adminFee > 0) totals.push(`<tr><td colspan="3">Biaya Administrasi</td><td>= ${formatRupiah(d.adminFee)}</td></tr>`);
-            totals.push(`<tr class="offer-total"><td colspan="3">Total Premi</td><td>= ${formatRupiah(d.grandTotal)}</td></tr>`);
-            document.getElementById('offerPremiumTotals').innerHTML = totals.join('');
-            showOfferPreview();
-        }
-
-        function copyToWhatsApp() {
-            const options = collectOfferOptions();
-            const textToCopy = options.length > 1
-                ? options.map(option => '*' + option.name + '*\n' + (option.whatsapp || '')).join('\n\n----------------------------------------\n\n')
-                : lastCalculationSummaryText;
-            const tempTextarea = document.createElement('textarea');
-            tempTextarea.value = textToCopy;
-            document.body.appendChild(tempTextarea);
-            tempTextarea.select();
-            try {
-                document.execCommand('copy');
-                showToast('✅ Rincian penawaran berhasil disalin! Siap ditempel ke WhatsApp.');
-            } catch (err) {
-                showToast('❌ Gagal menyalin teks.');
-            }
-            document.body.removeChild(tempTextarea);
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            toast.textContent = msg;
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
-        }
-
-        // 8. RESET & DOWNLOAD FILE HTML
-        function resetForm() {
-            document.getElementById('namaTertanggung').value = '';
-            document.getElementById('merkKendaraan').value = '';
-            document.getElementById('covComp').checked = true;
-            document.getElementById('vehicleType').value = 'NON_BUS_TRUK';
-            document.getElementById('region').value = 'W2';
-            document.getElementById('hargaPertanggungan').value = '250.000.000';
-            document.getElementById('rateMin').checked = true;
-            toggleCustomRate();
-
-            const checkboxes = ['chkBanjir', 'chkGempa', 'chkSrcc', 'chkTeror', 'chkTjh', 'chkPa', 'chkTjhPass'];
-            const boxes = ['boxBanjir', 'boxGempa', 'boxSrcc', 'boxTeror', 'boxTjh', 'boxPa', 'boxTjhPass'];
-            checkboxes.forEach((id, idx) => {
-                document.getElementById(id).checked = false;
-                toggleRider(boxes[idx], false);
-            });
-
-            document.getElementById('upTjh').value = '25.000.000';
-            document.getElementById('upPaDriver').value = '10.000.000';
-            document.getElementById('upPaPass').value = '10.000.000';
-            document.getElementById('seatCount').value = '4';
-            document.getElementById('upTjhPass').value = '25.000.000';
-            document.getElementById('adminFee').value = '0';
-            document.getElementById('discountPercent').value = '0';
-            document.getElementById('umurKendaraan').value = '5';
-            document.getElementById('loadingClaim').value = '0';
-            document.getElementById('loadingCatKhusus').value = '0';
-
-            handleSharedInput();
-            showToast('🔄 Form kalkulator telah di-reset.');
-        }
-
-        function downloadHTML() {
-            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Kalkulator_Premi_Kendaraan_Sinarmas.html';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('📥 File HTML sedang diunduh!');
-        }
-
-
-        // Multi opsi menyimpan snapshot form masing-masing. Semua premi tetap dihitung
-        // melalui calculateAll() yang sudah ada agar rumus lama tidak berubah.
-        const OPTION_SELECTOR = '.left-column input, .left-column select';
-        let offerOptions = [];
-        let activeOfferOptionId = null;
-        let optionSequence = 1;
-        let restoringOfferOption = false;
-
-        // Data tertanggung/kendaraan dan data surat digunakan bersama oleh semua opsi.
-        const SHARED_OPTION_FIELD_IDS = new Set([
-            'namaTertanggung', 'merkKendaraan', 'vehicleType', 'region',
-            'hargaPertanggungan', 'umurKendaraan', 'offerCity', 'offerDate',
-            'offerRecipient', 'offerRecipientTitle', 'offerPhone', 'offerSigner'
-        ]);
-
-        function captureOfferOptionState() {
-            const state = {};
-            document.querySelectorAll(OPTION_SELECTOR).forEach((el,index) => {
-                if(el.id && SHARED_OPTION_FIELD_IDS.has(el.id)) return;
-                const key = el.id ? 'id:' + el.id : 'index:' + index;
-                state[key] = (el.type === 'radio' || el.type === 'checkbox') ? el.checked : el.value;
-            });
-            return state;
-        }
-
-        function applyOfferOptionState(state) {
-            document.querySelectorAll(OPTION_SELECTOR).forEach((el,index) => {
-                if(el.id && SHARED_OPTION_FIELD_IDS.has(el.id)) return;
-                const key = el.id ? 'id:' + el.id : 'index:' + index;
-                if(!Object.prototype.hasOwnProperty.call(state,key)) return;
-                if(el.type === 'radio' || el.type === 'checkbox') el.checked = state[key];
-                else el.value = state[key];
-            });
-            const riderIds = ['chkBanjir','chkGempa','chkSrcc','chkTeror','chkTjh','chkPa','chkTjhPass'];
-            const riderBoxes = ['boxBanjir','boxGempa','boxSrcc','boxTeror','boxTjh','boxPa','boxTjhPass'];
-            riderIds.forEach((id,index) => {
-                const checkbox=document.getElementById(id);
-                if(checkbox) toggleRider(riderBoxes[index],checkbox.checked);
-            });
-            toggleCustomRate();
-        }
-
-        function restoreOfferOptionState(state) {
-            restoringOfferOption=true;
-            applyOfferOptionState(state);
-            restoringOfferOption=false;
-            calculateAll();
-            renderOfferOptionTabs();
-        }
-
-        // Jika data bersama berubah, hitung ulang semua opsi dengan UP, wilayah,
-        // jenis kendaraan, usia kendaraan, dan detail tertanggung yang sama.
-        function handleSharedInput() {
-            if(restoringOfferOption || !offerOptions.length) {
-                calculateAll();
-                return;
-            }
-            const currentId=activeOfferOptionId;
-            calculateAll();
-            const activeState=captureOfferOptionState();
-            const optionsToRefresh=[...offerOptions];
-
-            restoringOfferOption=true;
-            optionsToRefresh.forEach(option => {
-                activeOfferOptionId=option.id;
-                applyOfferOptionState(option.state);
-                calculateAll();
-                option.state=captureOfferOptionState();
-                option.data=window.currentOfferData ? JSON.parse(JSON.stringify(window.currentOfferData)) : null;
-                option.whatsapp=lastCalculationSummaryText;
-            });
-
-            activeOfferOptionId=currentId;
-            applyOfferOptionState(activeState);
-            restoringOfferOption=false;
-            calculateAll();
-            renderOfferOptionTabs();
-        }
-
-        function activeOfferOption() {
-            return offerOptions.find(option => option.id === activeOfferOptionId);
-        }
-
-        function syncOfferOption() {
-            if (restoringOfferOption || !offerOptions.length) return;
-            const option = activeOfferOption();
-            if (!option) return;
-            option.state = captureOfferOptionState();
-            option.data = window.currentOfferData ? JSON.parse(JSON.stringify(window.currentOfferData)) : null;
-            option.whatsapp = lastCalculationSummaryText;
-        }
-
-        function renderOfferOptionTabs() {
-            const tabs = document.getElementById('optionTabs');
-            if (!tabs) return;
-            tabs.innerHTML = '';
-            offerOptions.forEach(option => {
-                const button = document.createElement('button');
-                button.type = 'button';
-                button.className = 'option-tab' + (option.id === activeOfferOptionId ? ' active' : '');
-                button.textContent = option.name;
-                button.setAttribute('role', 'tab');
-                button.setAttribute('aria-selected', option.id === activeOfferOptionId ? 'true' : 'false');
-                button.onclick = () => switchOfferOption(option.id);
-                tabs.appendChild(button);
-            });
-
-            const active = activeOfferOption();
-            document.getElementById('optionTitle').textContent = active ? active.name : 'Opsi Penawaran';
-            document.getElementById('optionTotals').innerHTML = offerOptions.map(option =>
-                '<div class="summary-row"><div class="label"><strong>' + escapeOfferText(option.name) +
-                '</strong></div><div class="value option-total">' +
-                (option.data ? formatRupiah(option.data.grandTotal) : '—') + '</div></div>'
-            ).join('');
-        }
-
-        function switchOfferOption(id) {
-            if (id === activeOfferOptionId) return;
-            syncOfferOption();
-            const option = offerOptions.find(item => item.id === id);
-            if (!option) return;
-            activeOfferOptionId = id;
-            restoreOfferOptionState(option.state);
-        }
-
-        function addOfferOption() {
-            syncOfferOption();
-            const source = activeOfferOption();
-            if (!source) return;
-            const id = 'offer-option-' + (++optionSequence);
-            offerOptions.push({
-                id,
-                name: 'Opsi ' + (offerOptions.length + 1),
-                state: JSON.parse(JSON.stringify(source.state)),
-                data: source.data ? JSON.parse(JSON.stringify(source.data)) : null,
-                whatsapp: source.whatsapp || ''
-            });
-            activeOfferOptionId = id;
-            renderOfferOptionTabs();
-            showToast('Opsi baru ditambahkan. Ubah pengaturan premi pada form kalkulator.');
-        }
-
-        function duplicateOfferOption() {
-            addOfferOption();
-        }
-
-        function renameOfferOption() {
-            const option = activeOfferOption();
-            if (!option) return;
-            const name = prompt('Nama opsi:', option.name);
-            if (name && name.trim()) {
-                option.name = name.trim();
-                renderOfferOptionTabs();
-            }
-        }
-
-        function removeOfferOption() {
-            if (offerOptions.length <= 1) {
-                showToast('Minimal harus ada satu opsi.');
-                return;
-            }
-            const option = activeOfferOption();
-            if (!option || !confirm('Hapus ' + option.name + '?')) return;
-            const index = offerOptions.findIndex(item => item.id === activeOfferOptionId);
-            offerOptions.splice(index, 1);
-            const next = offerOptions[Math.max(0, index - 1)];
-            activeOfferOptionId = next.id;
-            restoreOfferOptionState(next.state);
-        }
-
-        function initializeOfferOptions() {
-            offerOptions = [{
-                id: 'offer-option-1',
-                name: 'Opsi 1',
-                state: captureOfferOptionState(),
-                data: null,
-                whatsapp: ''
-            }];
-            activeOfferOptionId = 'offer-option-1';
-            calculateAll();
-            syncOfferOption();
-            renderOfferOptionTabs();
-        }
-
-        function collectOfferOptions() {
-            syncOfferOption();
-            return offerOptions.map(option => ({
-                ...option,
-                data: option.data ? JSON.parse(JSON.stringify(option.data)) : null
-            }));
-        }
-
         function generateOfferLetter() {
             try {
-                buildOfferLetterPreview();
+                calculateAll();
+                const options = collectOfferOptions();
+                if (options.length > 1) {
+                    printMultipleOfferLetters(options);
+                    return;
+                }
+
+                const d = window.currentOfferData;
+                if (!d || !d.up) {
+                    showToast('Masukkan harga pertanggungan terlebih dahulu.');
+                    return;
+                }
+
+                const today = new Date();
+                const dateText = d.offerDate.trim() || today.toLocaleDateString('id-ID', {
+                    day:'numeric', month:'long', year:'numeric'
+                });
+
+                document.getElementById('offerDateLine').textContent =
+                    `${escapeOfferText(d.offerCity)}, ${escapeOfferText(dateText)}`;
+                const recipient = d.offerRecipient.trim();
+                document.getElementById('offerRecipientLine').textContent =
+                    recipient ? `${d.offerRecipientTitle} ${recipient}` : 'Calon Tertanggung';
+                document.getElementById('offerVehicle').textContent = d.clientCar || '-';
+                document.getElementById('offerUP').textContent = `${formatRupiah(d.up)},-`;
+                document.getElementById('offerCoverage').textContent =
+                    d.coverageType === 'COMPREHENSIVE'
+                        ? 'Simas Mobil Jaminan Comprehensive'
+                        : 'Simas Mobil Jaminan Total Loss Only (TLO)';
+
+                // Loading usia digabung ke rate dasar, tidak ditampilkan sebagai baris tersendiri.
+                const ageLoadingItem = d.ridersSummary.find(r => r.title === 'Loading Usia Kendaraan');
+                const ageLoadingPremium = ageLoadingItem ? ageLoadingItem.premi : 0;
+                const offerTotalRate = d.selectedBaseRate + (d.up > 0 ? (ageLoadingPremium / d.up) * 100 : 0);
+                const offerBasePremium = d.basePremi + ageLoadingPremium;
+
+                document.getElementById('offerRate').textContent = formatPercent(offerTotalRate);
+                document.getElementById('offerContact').textContent = d.offerPhone || '-';
+                document.getElementById('offerSignerLine').textContent = d.offerSigner || 'Petugas';
+
+                const guarantees = [
+                    d.coverageType === 'COMPREHENSIVE' ? 'Comprehensive' : 'Total Loss Only (TLO)'
+                ];
+                d.ridersSummary.forEach(r => guarantees.push(
+                    r.title + (r.title.includes('TJH') ? ` (${r.desc})` : '')
+                ));
+                if (d.chkBanjir || d.chkGempa) {
+                    guarantees.push('Risiko sendiri perluasan Banjir / Gempa: 10% dari klaim yang disetujui, minimum Rp 500.000,- per kejadian.');
+                }
+                document.getElementById('offerGuarantees').innerHTML =
+                    guarantees.map(x => `<li>${escapeOfferText(x)}</li>`).join('');
+
+                const rows = [];
+                rows.push(`<tr><td>${d.coverageType === 'COMPREHENSIVE' ? 'Comprehensive' : 'Total Loss Only (TLO)'}</td><td>:</td><td>${formatPercent(offerTotalRate)} × ${formatRupiah(d.up)}</td><td>= ${formatRupiah(offerBasePremium)}</td></tr>`);
+                d.ridersSummary.filter(r => r.title !== 'Loading Usia Kendaraan').forEach(r => {
+                    rows.push(`<tr><td>${escapeOfferText(r.title)}</td><td>:</td><td>${escapeOfferText(r.desc || '')}</td><td>= ${formatRupiah(r.premi)}</td></tr>`);
+                });
+                document.getElementById('offerPremiumRows').innerHTML = rows.join('');
+
+                const totals = [];
+                totals.push(`<tr class="offer-total"><td colspan="3">Total Premi Sebelum biaya admin</td><td>= ${formatRupiah(d.subtotal)}</td></tr>`);
+                if (d.discountPct > 0) {
+                    totals.push(`<tr><td colspan="3">Diskon (${d.discountPct.toLocaleString('id-ID')}%)</td><td>= - ${formatRupiah(d.discountAmount)}</td></tr>`);
+                }
+                if (d.adminFee > 0) {
+                    totals.push(`<tr><td colspan="3">Biaya Administrasi</td><td>= ${formatRupiah(d.adminFee)}</td></tr>`);
+                }
+                totals.push(`<tr class="offer-total"><td colspan="3">Total Premi</td><td>= ${formatRupiah(d.grandTotal)}</td></tr>`);
+                document.getElementById('offerPremiumTotals').innerHTML = totals.join('');
+
+                // Klik tombol merah langsung membuka dialog cetak untuk format surat asli.
+                document.body.classList.add('print-offer');
+                window.print();
+                window.setTimeout(() => document.body.classList.remove('print-offer'), 1200);
             } catch (error) {
-                console.error('Generate surat penawaran gagal:',error);
-                showToast('Gagal membuat surat: ' + (error && error.message ? error.message : 'periksa kembali data penawaran.'));
+                console.error('Generate surat penawaran gagal:', error);
+                showToast('Gagal membuat surat penawaran: ' + (error && error.message ? error.message : 'periksa input.'));
             }
         }
 
@@ -2460,9 +2109,22 @@
                 fragment.appendChild(page);
             });
 
+            const originalTemplate = base.innerHTML;
             base.innerHTML = '';
             base.appendChild(fragment);
-            showOfferPreview();
+            document.body.classList.add('print-offer');
+
+            let cleaned = false;
+            const finish = () => {
+                if (cleaned) return;
+                cleaned = true;
+                document.body.classList.remove('print-offer');
+                base.innerHTML = originalTemplate;
+                window.removeEventListener('afterprint', finish);
+            };
+            window.addEventListener('afterprint', finish, { once: true });
+            window.print();
+            window.setTimeout(finish, 120000);
         }
 
 
@@ -2516,8 +2178,6 @@
 
         // Inisialisasi kalkulator setelah seluruh elemen halaman siap.
         function initializeCalculatorApp() {
-            const letter = document.getElementById('offerLetter');
-            if (letter) window.offerLetterTemplateHTML = letter.innerHTML;
             calculateAll();
             initializeOfferOptions();
             initializeUxEnhancements();
