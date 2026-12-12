@@ -658,15 +658,7 @@
         .offer-closing { text-align:justify; margin:24px 0; }
         .offer-signatures { display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:36px; }
         .offer-signatures > div:last-child { text-align:center; }
-        @media print {
-            body.print-offer { background:#fff; padding:0; color:#111; font-family:Arial, Helvetica, sans-serif; font-size:11pt; line-height:1.55; }
-            body.print-offer > header, body.print-offer > main, body.print-offer > #toast { display:none !important; }
-            body.print-offer #offerLetter { display:block !important; width:100%; padding:10mm 13mm; }
-            body.print-offer .offer-head { margin-bottom:25px; }
-            body.print-offer .offer-premium-table { page-break-inside:avoid; }
-            body.print-offer .offer-signatures { page-break-inside:avoid; }
-            @page { size:A4; margin:12mm; }
-        }
+/* Offer print rules are defined in the preview block below. */
 
         /* ==========================================================================
            PRINT STYLES (Saat dicetak atau Save as PDF)
@@ -806,6 +798,56 @@
         @media (max-width:960px) {
             body { padding-bottom: 130px; }
             .reference-full { margin-top: 2px; }
+        }
+
+            /* Pratinjau surat asli sebelum proses cetak PDF. */
+        #offerLetter { display:none; }
+        body.offer-preview-active #offerLetter {
+            display:block; width:min(900px,calc(100% - 32px)); margin:14px auto 28px;
+            padding:34px 42px; border:1px solid #e1e7ee; border-radius:12px;
+            background:#fff; color:#111; box-shadow:var(--shadow);
+            font-family:Arial,Helvetica,sans-serif; font-size:11pt; line-height:1.55;
+        }
+        body.offer-preview-active #offerPreviewActions {
+            display:flex; max-width:900px; margin:22px auto 10px; padding:14px 18px;
+            align-items:center; justify-content:space-between; gap:14px;
+            background:#fff; border:1px solid var(--border-light); border-radius:12px;
+            box-shadow:var(--shadow);
+        }
+        body.offer-preview-active #offerPreviewActions[hidden] { display:none !important; }
+        .offer-preview-heading { display:flex; flex-direction:column; gap:3px; }
+        .offer-preview-heading strong { color:#14263d; }
+        .offer-preview-heading span { color:#64748b; font-size:.8rem; }
+        .offer-preview-buttons { display:flex; flex-wrap:wrap; gap:8px; }
+        body.offer-preview-active #offerLetter .offer-head { margin-bottom:25px; }
+        body.offer-preview-active #offerLetter .offer-premium-table { width:100%; }
+        @media(max-width:700px) {
+            body.offer-preview-active #offerPreviewActions { margin:14px 12px 8px; padding:13px; flex-direction:column; align-items:stretch; }
+            .offer-preview-buttons { display:grid; grid-template-columns:1fr; }
+            body.offer-preview-active #offerLetter { width:calc(100% - 20px); margin:10px auto 22px; padding:22px 18px; font-size:10pt; }
+            body.offer-preview-active #offerLetter .offer-info td:first-child { width:40%; }
+        }
+        @media print {
+            body.print-offer { background:#fff !important; padding:0 !important; }
+            body.print-offer > header,
+            body.print-offer > main,
+            body.print-offer > #toast,
+            body.print-offer > #offerPreviewActions,
+            body.print-offer > #mobilePremiumBar { display:none !important; }
+            body.print-offer #offerLetter {
+                display:block !important; width:100% !important; max-width:none !important;
+                margin:0 !important; padding:0 !important; border:0 !important;
+                border-radius:0 !important; box-shadow:none !important;
+                background:#fff !important; color:#111 !important;
+                font-family:Arial,Helvetica,sans-serif !important; font-size:11pt !important;
+                line-height:1.55 !important;
+            }
+            body.print-offer #offerLetter * { visibility:visible !important; }
+            body.print-offer #offerLetter .offer-option { break-after:page; page-break-after:always; }
+            body.print-offer #offerLetter .offer-option:last-child { break-after:auto; page-break-after:auto; }
+            body.print-offer #offerLetter .offer-premium-table,
+            body.print-offer #offerLetter .offer-signatures { break-inside:avoid; page-break-inside:avoid; }
+            @page { size:A4; margin:12mm; }
         }
 
     </style>
@@ -1365,7 +1407,7 @@
                             <button type="button" class="btn btn-primary" onclick="generateOfferLetter()">
                                 📄 Generate Surat Penawaran
                             </button>
-                            <button type="button" class="btn btn-outline" onclick="generateOfferLetter()">
+                            <button type="button" class="btn btn-outline" onclick="printOfferPreview()">
                                 🖨️ Cetak Surat / Simpan PDF
                             </button>
                         </div>
@@ -1411,6 +1453,17 @@
             </section>
 
     </main>
+
+    <div id="offerPreviewActions" class="offer-preview-actions no-print" hidden>
+        <div class="offer-preview-heading">
+            <strong>Pratinjau Surat Penawaran</strong>
+            <span>Periksa format dan isi surat sebelum menyimpan PDF.</span>
+        </div>
+        <div class="offer-preview-buttons">
+            <button type="button" class="btn btn-outline" onclick="closeOfferPreview()">Kembali ke Kalkulator</button>
+            <button type="button" class="btn btn-primary" onclick="printOfferPreview()">Cetak / Simpan PDF</button>
+        </div>
+    </div>
 
     <!-- SURAT PENAWARAN: hanya ditampilkan saat cetak surat -->
     <section id="offerLetter" aria-label="Surat Penawaran Asuransi">
@@ -1962,25 +2015,64 @@
             return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
         }
 
-        function printOfferDocument(cleanup) {
-            let cleaned = false;
-            const finish = () => {
-                if (cleaned) return;
-                cleaned = true;
-                window.removeEventListener('afterprint', finish);
-                if (typeof cleanup === 'function') cleanup();
-            };
-            window.addEventListener('afterprint', finish);
-            // Keep window.print() synchronous in the click handler for mobile browser support.
-            window.print();
+        function ensureOfferLetterTemplate() {
+            const base = document.getElementById('offerLetter');
+            if (!base) throw new Error('Template surat penawaran tidak ditemukan.');
+            if (!window.offerLetterTemplateHTML) window.offerLetterTemplateHTML = base.innerHTML;
+            base.innerHTML = window.offerLetterTemplateHTML;
+            return base;
         }
 
-        function generateOfferLetter() {
+        function showOfferPreview() {
+            const base = document.getElementById('offerLetter');
+            if (!base) throw new Error('Template surat penawaran tidak ditemukan.');
+            document.body.classList.remove('print-offer');
+            document.body.classList.add('offer-preview-active');
+            const actions = document.getElementById('offerPreviewActions');
+            if (actions) actions.hidden = false;
+            window.setTimeout(() => base.scrollIntoView({behavior:'smooth',block:'start'}), 80);
+            showToast('Pratinjau surat berhasil dibuat. Tekan Cetak / Simpan PDF untuk menyimpan.');
+        }
+
+        function closeOfferPreview() {
+            document.body.classList.remove('offer-preview-active','print-offer');
+            const actions = document.getElementById('offerPreviewActions');
+            if (actions) actions.hidden = true;
+            window.scrollTo({top:0,behavior:'smooth'});
+        }
+
+        function printOfferPreview() {
+            const base = document.getElementById('offerLetter');
+            if (!base || !document.body.classList.contains('offer-preview-active')) {
+                generateOfferLetter();
+                return;
+            }
+            document.body.classList.add('print-offer');
+            let finished = false;
+            const finish = () => {
+                if (finished) return;
+                finished = true;
+                document.body.classList.remove('print-offer');
+                window.removeEventListener('afterprint',finish);
+            };
+            window.addEventListener('afterprint',finish,{once:true});
+            try {
+                window.focus();
+                window.print();
+                window.setTimeout(finish,120000);
+            } catch(error) {
+                finish();
+                showToast('Surat sudah tampil. Gunakan menu Chrome lalu pilih Cetak untuk menyimpan PDF.');
+            }
+        }
+
+        function buildOfferLetterPreview() {
             calculateAll();
             const options = collectOfferOptions();
             if (options.length > 1) { printMultipleOfferLetters(options); return; }
             const d = window.currentOfferData;
             if (!d || !d.up) { showToast('Masukkan harga pertanggungan terlebih dahulu.'); return; }
+            ensureOfferLetterTemplate();
             const today = new Date();
             const dateText = d.offerDate.trim() || today.toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
             document.getElementById('offerDateLine').textContent = `${escapeOfferText(d.offerCity)}, ${escapeOfferText(dateText)}`;
@@ -2017,8 +2109,7 @@
             if (d.adminFee > 0) totals.push(`<tr><td colspan="3">Biaya Administrasi</td><td>= ${formatRupiah(d.adminFee)}</td></tr>`);
             totals.push(`<tr class="offer-total"><td colspan="3">Total Premi</td><td>= ${formatRupiah(d.grandTotal)}</td></tr>`);
             document.getElementById('offerPremiumTotals').innerHTML = totals.join('');
-            document.body.classList.add('print-offer');
-            printOfferDocument(() => document.body.classList.remove('print-offer'));
+            showOfferPreview();
         }
 
         function copyToWhatsApp() {
@@ -2288,6 +2379,15 @@
             }));
         }
 
+        function generateOfferLetter() {
+            try {
+                buildOfferLetterPreview();
+            } catch (error) {
+                console.error('Generate surat penawaran gagal:',error);
+                showToast('Gagal membuat surat: ' + (error && error.message ? error.message : 'periksa kembali data penawaran.'));
+            }
+        }
+
         function printMultipleOfferLetters(options) {
             const usable = options.filter(option => option.data && option.data.up > 0);
             if (!usable.length) {
@@ -2295,8 +2395,8 @@
                 return;
             }
 
-            const base = document.getElementById('offerLetter');
-            const template = base.innerHTML;
+            const base = ensureOfferLetterTemplate();
+            const template = window.offerLetterTemplateHTML;
             const fragment = document.createDocumentFragment();
 
             usable.forEach(option => {
@@ -2362,11 +2462,7 @@
 
             base.innerHTML = '';
             base.appendChild(fragment);
-            document.body.classList.add('print-offer');
-            printOfferDocument(() => {
-                document.body.classList.remove('print-offer');
-                base.innerHTML = template;
-            });
+            showOfferPreview();
         }
 
 
@@ -2420,6 +2516,8 @@
 
         // Inisialisasi kalkulator setelah seluruh elemen halaman siap.
         function initializeCalculatorApp() {
+            const letter = document.getElementById('offerLetter');
+            if (letter) window.offerLetterTemplateHTML = letter.innerHTML;
             calculateAll();
             initializeOfferOptions();
             initializeUxEnhancements();
