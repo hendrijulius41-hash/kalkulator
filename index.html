@@ -713,6 +713,72 @@
         .offer-option{page-break-after:always;page-break-inside:avoid}
         .offer-option:last-child{page-break-after:auto}
         .offer-option-title{font-size:1.05em;font-weight:700;margin:0 0 8px}
+    
+        /* UX refresh: corporate professional */
+        :root {
+            --secondary: #14263d; --bg-body: #f4f6f9; --border: #d8e0e9;
+            --border-light: #e8edf3; --radius: 14px;
+            --shadow: 0 8px 24px rgba(15, 35, 60, .06);
+        }
+        body { background: var(--bg-body); color: #182638; }
+        header { background: linear-gradient(120deg, #10243a 0%, #1b3552 100%); border-bottom: 4px solid var(--primary); margin-bottom: 22px; }
+        .brand-logo { background: var(--primary); color: #fff; border-radius: 12px; }
+        .brand-text h1 { letter-spacing: -.025em; }
+        .card { border-color: #e6ebf1; border-radius: 14px; }
+        .card-header { background: #fff; padding: 17px 20px; }
+        .card-header h2 { letter-spacing: -.01em; }
+        .step-badge { border-radius: 8px; width: 27px; height: 27px; }
+        .card-body { padding: 21px; }
+        input[type="text"], input[type="number"], select { min-height: 43px; border-color: #d5dee8; border-radius: 9px; }
+        .radio-pill label { border-radius: 10px; min-height: 48px; }
+        .rider-item { border-radius: 10px; }
+        .rider-item.active { border-color: #e6a8b2; background: #fffafb; }
+        .summary-sticky { top: 16px; }
+        .summary-sticky > .card { border-color: #dfe6ee; }
+        .summary-sticky .card-header { background: #14263d !important; }
+        .total-box { background: #fff5f6; border-color: #f2c7ce; border-radius: 12px; }
+        .total-amount { font-size: clamp(1.55rem, 2.5vw, 2rem); letter-spacing: -.03em; }
+        .workspace-intro { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; padding:7px 2px 17px; }
+        .workspace-eyebrow { color:var(--primary); font-size:.7rem; font-weight:800; letter-spacing:.13em; }
+        .workspace-intro h2 { color:#14263d; font-size:1.45rem; letter-spacing:-.04em; margin:4px 0 3px; }
+        .workspace-intro p { color:#65758a; font-size:.9rem; }
+        .workspace-status { display:inline-flex; align-items:center; gap:8px; white-space:nowrap; background:#fff; border:1px solid #e3e9f0; border-radius:999px; padding:8px 12px; color:#53647a; font-size:.75rem; font-weight:700; }
+        .workspace-status span { width:7px; height:7px; border-radius:50%; background:#16a36a; }
+        .workspace-stepper { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; padding:8px; margin:0 0 16px; background:#e9eef4; border-radius:12px; }
+        .step-link { display:flex; align-items:center; justify-content:center; gap:8px; border:1px solid transparent; border-radius:9px; background:transparent; color:#5c6d82; padding:10px 8px; font-size:.82rem; font-weight:700; cursor:pointer; transition:background .18s ease,color .18s ease,box-shadow .18s ease; }
+        .step-link span { font-size:.7rem; color:#8b99aa; font-weight:800; }
+        .step-link.active { background:#fff; color:#172b43; border-color:#e1e7ee; box-shadow:0 2px 7px rgba(15,35,60,.06); }
+        .step-link.active span { color:var(--primary); }
+        #multiOptionCard .card-header { background:#fbfcfe; }
+        #multiOptionCard .option-panel { background:#f8fafc; border-color:#e3e9f0; }
+        #multiOptionCard .option-tab { border-radius:9px; }
+        .rider-group-label { margin:17px 0 9px; color:#65758a; font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+        .rider-group-label:first-child { margin-top:0; }
+        .collapse-toggle { border:1px solid #dce4ed; background:#fff; color:#475b72; border-radius:8px; padding:7px 11px; font-size:.78rem; font-weight:700; cursor:pointer; }
+        .collapse-toggle:hover { border-color:var(--primary); color:var(--primary); }
+        .card-body[hidden] { display:none !important; }
+        #sectionVehicle, #sectionRiders, #sectionAdjustments, #sectionOffer { scroll-margin-top:18px; }
+        .mobile-premium-bar { display:none; }
+        @media (max-width: 960px) {
+            body { padding-bottom:105px; }
+            .summary-sticky { position:static; }
+            .workspace-intro { align-items:flex-start; flex-direction:column; gap:9px; }
+            .mobile-premium-bar { display:flex; align-items:center; justify-content:space-between; gap:14px; position:fixed; z-index:1000; left:0; right:0; bottom:0; padding:11px 16px calc(11px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.97); border-top:1px solid #dfe6ee; box-shadow:0 -5px 22px rgba(15,35,60,.10); backdrop-filter:blur(12px); }
+            .mobile-premium-copy { display:flex; flex-direction:column; min-width:0; }
+            .mobile-premium-copy span { color:#718096; font-size:.7rem; font-weight:600; }
+            .mobile-premium-copy strong { color:#14263d; font-size:1.02rem; font-weight:850; }
+            .mobile-premium-bar button { border:0; border-radius:9px; background:var(--primary); color:#fff; padding:11px 14px; font-size:.78rem; font-weight:800; white-space:nowrap; }
+            #toast { bottom:90px; }
+        }
+        @media (max-width: 560px) {
+            .workspace-stepper { grid-template-columns:repeat(2,minmax(0,1fr)); }
+            .step-link { justify-content:flex-start; }
+            .card-header { padding:14px 15px; }
+            .card-body { padding:16px; }
+            .workspace-intro h2 { font-size:1.25rem; }
+            .workspace-status { white-space:normal; }
+        }
+
     </style>
 </head>
 <body>
@@ -738,9 +804,46 @@
     <main class="container">
         <!-- KOLOM KIRI: INPUT DATA -->
         <div class="left-column">
+            <div class="workspace-intro no-print">
+                <div>
+                    <span class="workspace-eyebrow">WORKSPACE • MOTOR VEHICLE</span>
+                    <h2>Ruang Kerja Penawaran Premi</h2>
+                    <p>Atur data kendaraan, pilih jaminan, lalu siapkan penawaran dalam satu alur.</p>
+                </div>
+                <span class="workspace-status"><span></span> Kalkulator siap digunakan</span>
+            </div>
+            <nav class="workspace-stepper no-print" aria-label="Tahapan pembuatan penawaran">
+                <button type="button" class="step-link active" data-step-target="sectionVehicle" aria-current="step"><span>01</span> Kendaraan</button>
+                <button type="button" class="step-link" data-step-target="sectionRiders"><span>02</span> Jaminan</button>
+                <button type="button" class="step-link" data-step-target="sectionAdjustments"><span>03</span> Penyesuaian</button>
+                <button type="button" class="step-link" data-step-target="sectionOffer"><span>04</span> Penawaran</button>
+            </nav>
+<section class="card no-print" id="multiOptionCard">
+                <div class="card-header">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;width:100%">
+                        <h2>Bandingkan Opsi Penawaran</h2>
+                        <button type="button" class="btn btn-primary" style="width:auto" onclick="addOfferOption()">＋ Tambah Opsi</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="optionTabs" class="option-tabs" role="tablist"></div>
+                    <div class="option-panel">
+                        <h3 id="optionTitle">Opsi 1</h3>
+                        <p>Buat beberapa skenario rate dan jaminan, lalu bandingkan total preminya.</p>
+                        <div class="option-actions">
+                            <button type="button" class="btn btn-outline" onclick="duplicateOfferOption()">Duplikat Opsi</button>
+                            <button type="button" class="btn btn-outline" onclick="renameOfferOption()">Ubah Nama</button>
+                            <button type="button" class="btn btn-outline" onclick="removeOfferOption()">Hapus Opsi</button>
+                        </div>
+                    </div>
+                    <div id="optionTotals" style="margin-top:14px"></div>
+                </div>
+            </section>
+
+            
             
             <!-- LANGKAH 1: DATA KENDARAAN & PERTANGGUNGAN -->
-            <section class="card">
+            <section class="card" id="sectionVehicle">
                 <div class="card-header">
                     <h2><span class="step-badge">1</span> Data Kendaraan &amp; Pertanggungan Utama</h2>
                 </div>
@@ -856,12 +959,13 @@
             </section>
 
             <!-- LANGKAH 2: PERLUASAN JAMINAN (RIDERS) -->
-            <section class="card">
+            <section class="card" id="sectionRiders">
                 <div class="card-header">
                     <h2><span class="step-badge">2</span> Perluasan Jaminan (Opsional)</h2>
                 </div>
                 <div class="card-body">
 
+                    <div class="rider-group-label">Risiko Alam</div>
                     <!-- 1. Banjir & Angin Topan -->
                     <div class="rider-item" id="boxBanjir">
                         <div class="rider-header">
@@ -920,6 +1024,7 @@
                         10% dari klaim yang disetujui, minimum Rp 500.000,00 per kejadian.
                     </div>
 
+                    <div class="rider-group-label">Risiko Sosial dan Keamanan</div>
                     <!-- 3. Huru-hara dan SRCC -->
                     <div class="rider-item" id="boxSrcc">
                         <div class="rider-header">
@@ -948,6 +1053,7 @@
                         </div>
                     </div>
 
+                    <div class="rider-group-label">Tanggung Jawab Hukum</div>
                     <!-- 5. TJH Pihak Ketiga (Progressive) -->
                     <div class="rider-item" id="boxTjh">
                         <div class="rider-header">
@@ -973,6 +1079,7 @@
                         </div>
                     </div>
 
+                    <div class="rider-group-label">Kecelakaan Diri</div>
                     <!-- 6. Kecelakaan Diri (PA Pengemudi & Penumpang) -->
                     <div class="rider-item" id="boxPa">
                         <div class="rider-header">
@@ -1038,11 +1145,11 @@
             </section>
 
             <!-- LOADING MANUAL / OPTIONAL -->
-            <section class="card no-print">
+            <section class="card no-print" id="sectionAdjustments">
                 <div class="card-header">
-                    <h2><span class="step-badge">3</span> Loading Tambahan (Manual / Opsional)</h2>
+                    <h2><span class="step-badge">3</span> Loading Tambahan (Opsional)</h2><button type="button" class="collapse-toggle" onclick="toggleOptionalCard(this)" aria-expanded="false" aria-controls="loadingAdvancedBody">Atur</button>
                 </div>
-                <div class="card-body">
+                <div class="card-body" id="loadingAdvancedBody" hidden>
                     <p class="sub-label" style="margin-bottom:14px;">Loading usia mengikuti Excel: untuk Comprehensive, kendaraan di atas 5 tahun mendapat tambahan 5% dari rate dasar per tahun kelebihan usia. Loading Claim dan Cat Khusus tetap diisi manual berdasarkan UP.</p>
                     <div class="form-grid">
                         <div class="form-group">
@@ -1071,8 +1178,33 @@
                 </div>
             </section>
 
-            <!-- DATA SURAT PENAWARAN -->
+            <!-- LANGKAH 3: BIAYA ADMINISTRASI & PENYESUAIAN -->
             <section class="card no-print">
+                <div class="card-header">
+                    <h2><span class="step-badge">3</span> Biaya Administrasi &amp; Penyesuaian (Opsional)</h2><button type="button" class="collapse-toggle" onclick="toggleOptionalCard(this)" aria-expanded="false" aria-controls="adminAdvancedBody">Atur</button>
+                </div>
+                <div class="card-body" id="adminAdvancedBody" hidden>
+                    <div class="form-grid">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="adminFee">Biaya Polis &amp; Materai</label>
+                            <div class="input-group">
+                                <span class="input-prefix">Rp</span>
+                                <input type="text" id="adminFee" class="has-prefix" value="0" oninput="handleCurrencyInput(this); calculateAll();">
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="discountPercent">Diskon / Cashback (%)</label>
+                            <div class="input-group">
+                                <input type="number" id="discountPercent" class="has-suffix" value="0" min="0" max="100" step="0.5" oninput="calculateAll()">
+                                <span class="input-suffix">%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DATA SURAT PENAWARAN -->
+            <section class="card no-print" id="sectionOffer">
                 <div class="card-header">
                     <h2><span class="step-badge">4</span> Data Surat Penawaran</h2>
                 </div>
@@ -1107,52 +1239,9 @@
                 </div>
             </section>
 
-            <!-- LANGKAH 4: BIAYA TAMBAHAN & DISKON (OPSIONAL) -->
-            <section class="card no-print">
-                <div class="card-header">
-                    <h2><span class="step-badge">5</span> Biaya Administrasi &amp; Penyesuaian (Opsional)</h2>
-                </div>
-                <div class="card-body">
-                    <div class="form-grid">
-                        <div class="form-group" style="margin-bottom:0;">
-                            <label for="adminFee">Biaya Polis &amp; Materai</label>
-                            <div class="input-group">
-                                <span class="input-prefix">Rp</span>
-                                <input type="text" id="adminFee" class="has-prefix" value="0" oninput="handleCurrencyInput(this); calculateAll();">
-                            </div>
-                        </div>
-                        <div class="form-group" style="margin-bottom:0;">
-                            <label for="discountPercent">Diskon / Cashback (%)</label>
-                            <div class="input-group">
-                                <input type="number" id="discountPercent" class="has-suffix" value="0" min="0" max="100" step="0.5" oninput="calculateAll()">
-                                <span class="input-suffix">%</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            
 
-            <section class="card no-print" id="multiOptionCard">
-                <div class="card-header">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;width:100%">
-                        <h2>🗂️ Opsi Penawaran</h2>
-                        <button type="button" class="btn btn-primary" style="width:auto" onclick="addOfferOption()">＋ Tambah Opsi</button>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <div id="optionTabs" class="option-tabs" role="tablist"></div>
-                    <div class="option-panel">
-                        <h3 id="optionTitle">Opsi 1</h3>
-                        <p>Pilih opsi untuk mengubah perhitungan premi secara terpisah.</p>
-                        <div class="option-actions">
-                            <button type="button" class="btn btn-outline" onclick="duplicateOfferOption()">Duplikat Opsi</button>
-                            <button type="button" class="btn btn-outline" onclick="renameOfferOption()">Ubah Nama</button>
-                            <button type="button" class="btn btn-outline" onclick="removeOfferOption()">Hapus Opsi</button>
-                        </div>
-                    </div>
-                    <div id="optionTotals" style="margin-top:14px"></div>
-                </div>
-            </section>
+            
             <!-- TABEL REFERENSI TARIF -->
             <section class="card no-print">
                 <div class="card-header">
@@ -2175,11 +2264,69 @@
             }, 1200);
         }
 
+
+        function goToQuotationStep(sectionId) {
+            const target = document.getElementById(sectionId);
+            if (!target) return;
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setActiveQuotationStep(sectionId);
+        }
+        function setActiveQuotationStep(sectionId) {
+            document.querySelectorAll('.step-link').forEach(button => {
+                const active = button.dataset.stepTarget === sectionId;
+                button.classList.toggle('active', active);
+                if (active) button.setAttribute('aria-current', 'step');
+                else button.removeAttribute('aria-current');
+            });
+        }
+        function toggleOptionalCard(button) {
+            const card = button.closest('.card');
+            const body = card && card.querySelector('.card-body');
+            if (!body) return;
+            body.hidden = !body.hidden;
+            button.setAttribute('aria-expanded', String(!body.hidden));
+            button.textContent = body.hidden ? 'Atur' : 'Tutup';
+        }
+        function openPremiumSummary() {
+            const summary = document.querySelector('.summary-sticky');
+            if (summary) summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function initializeUxEnhancements() {
+            document.querySelectorAll('.step-link').forEach(button => {
+                button.addEventListener('click', () => goToQuotationStep(button.dataset.stepTarget));
+            });
+            const source = document.getElementById('sumGrandTotal');
+            const target = document.getElementById('mobileGrandTotal');
+            if (source && target) {
+                const syncMobileTotal = () => { target.textContent = source.textContent.trim() || '—'; };
+                syncMobileTotal();
+                new MutationObserver(syncMobileTotal).observe(source, {childList:true,characterData:true,subtree:true});
+            }
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(entries => {
+                    const visible = entries.filter(entry => entry.isIntersecting)
+                        .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+                    if (visible) setActiveQuotationStep(visible.target.id);
+                }, {rootMargin:'-12% 0px -68% 0px',threshold:[0,.15,.4,.7]});
+                ['sectionVehicle','sectionRiders','sectionAdjustments','sectionOffer'].forEach(id => {
+                    const section = document.getElementById(id);
+                    if (section) observer.observe(section);
+                });
+            }
+        }
+
         // Inisialisasi saat halaman pertama kali dibuka
         window.onload = function() {
             calculateAll();
             initializeOfferOptions();
+            initializeUxEnhancements();
         };
     </script>
+
+    <div class="mobile-premium-bar no-print" id="mobilePremiumBar">
+        <div class="mobile-premium-copy"><span>Estimasi total premi</span><strong id="mobileGrandTotal">—</strong></div>
+        <button type="button" onclick="openPremiumSummary()">Lihat rincian</button>
+    </div>
+
 </body>
 </html>
