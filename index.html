@@ -629,75 +629,54 @@
             transform: translateY(0);
         }
 
-        /* SURAT PENAWARAN */
-        #offerLetter { display:none; }
-        .offer-head { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:34px; }
-        .offer-brand { display:flex; align-items:center; gap:9px; color:#111; font-size:20px; line-height:0.9; }
-        .offer-brand span { font-size:27px; letter-spacing:-1.5px; }
-        .offer-logo { width:48px; height:48px; border-radius:7px; background:#c8102e; color:#fff; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:900; }
-        .offer-date { text-align:right; }
-        .offer-recipient { margin:24px 0 28px; line-height:1.8; }
-        .offer-subject { text-decoration:underline; font-weight:700; margin-bottom:30px; }
-        .offer-intro { margin:28px 0 12px; text-align:justify; }
-        .offer-info { border-collapse:collapse; margin:8px 0; width:100%; }
-        .offer-info td { padding:2px 4px 2px 0; vertical-align:top; }
-        .offer-info td:first-child { width:245px; }
-        .offer-info td:nth-child(2) { width:18px; }
-        .offer-condition { margin:12px 0 7px; }
-        .offer-list { margin:4px 0 12px 28px; padding-left:15px; }
-        .offer-list li { padding:3px 0; }
-        .offer-section-title { font-size:1em; text-decoration:underline; margin:22px 0 8px; }
-        .offer-premium-table { width:100%; border-collapse:collapse; margin-bottom:22px; }
-        .offer-premium-table td { padding:3px 5px; vertical-align:top; }
-        .offer-premium-table td:nth-child(1) { width:44%; }
-        .offer-premium-table td:nth-child(2) { width:10%; text-align:center; }
-        .offer-premium-table td:nth-child(3) { width:23%; text-align:right; }
-        .offer-premium-table td:nth-child(4) { width:23%; text-align:right; white-space:nowrap; }
-        .offer-premium-table tr.offer-total td { border-top:1px solid #555; font-weight:700; }
-        .offer-disclaimer { font-size:0.88em; margin:22px 0; }
-        .offer-closing { text-align:justify; margin:24px 0; }
-        .offer-signatures { display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:36px; }
-        .offer-signatures > div:last-child { text-align:center; }
-        /* PRINT KHUSUS SURAT PENAWARAN */
-        @media print {
-            @page { size: A4; margin: 12mm; }
-            html, body {
-                width: 100% !important; min-height: 0 !important;
-                margin: 0 !important; padding: 0 !important;
-                background: #fff !important; color: #111 !important;
-            }
-            body.print-offer {
-                font-family: Arial, Helvetica, sans-serif !important;
-                font-size: 11pt !important; line-height: 1.55 !important;
-            }
-            body.print-offer > header,
-            body.print-offer > main,
-            body.print-offer > #toast,
-            body.print-offer > #mobilePremiumBar { display: none !important; }
-            body.print-offer > #offerLetter {
-                display: block !important; visibility: visible !important;
-                position: static !important; width: 100% !important;
-                max-width: none !important; height: auto !important;
-                overflow: visible !important; margin: 0 !important; padding: 0 !important;
-                border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
-                background: #fff !important; color: #111 !important;
-                font-family: Arial, Helvetica, sans-serif !important;
-            }
-            body.print-offer > #offerLetter * { visibility: visible !important; }
-            body.print-offer #offerLetter .offer-head { margin-bottom: 25px !important; }
-            body.print-offer #offerLetter .offer-premium-table,
-            body.print-offer #offerLetter .offer-signatures {
-                break-inside: avoid !important; page-break-inside: avoid !important;
-            }
-            body.print-offer #offerLetter .offer-option {
-                display: block !important; break-after: page !important; page-break-after: always !important;
-            }
-            body.print-offer #offerLetter .offer-option:last-child {
-                break-after: auto !important; page-break-after: auto !important;
-            }
+        /* SURAT PENAWARAN PERPANJANGAN */
+        #offerLetter{display:none}
+        .renewal-page{box-sizing:border-box;width:210mm;min-height:297mm;margin:0 auto;padding:16mm 18mm 15mm;background:#fff;color:#111;font-family:"Times New Roman",Times,serif;font-size:11pt;line-height:1.43}
+        .renewal-logo{display:block;width:76mm;height:auto;object-fit:contain;margin:0 0 7mm}
+        .renewal-title{text-align:center;font-weight:700;font-size:13pt;line-height:1.45;margin:0 0 10mm}
+        .renewal-intro{text-align:justify;margin:0 0 4mm;line-height:1.5}
+        .renewal-row{display:grid;grid-template-columns:39% 2.5% 58.5%;gap:0;margin:1.4mm 0;align-items:start}
+        .renewal-colon{text-align:center}.renewal-value{white-space:pre-line}
+        .renewal-address-row{margin-bottom:2.2mm}.renewal-section-label{margin-top:2mm;margin-bottom:0}
+        .renewal-bullets{list-style:disc;margin:1mm 0 2.2mm 13mm;padding-left:4mm}
+        .renewal-bullets li{display:grid;grid-template-columns:40% 3% 57%;margin:1.1mm 0;padding-left:0}
+        .renewal-bullets li>span:nth-child(2){text-align:center}
+        .renewal-bullets.compact{margin-top:.5mm;margin-bottom:1.5mm}
+        .renewal-bullets.compact li{display:list-item;margin:1mm 0;padding-left:1mm}
+        .renewal-amount{margin-top:2.5mm}.renewal-premium-heading{font-weight:700;margin:8mm 0 2mm}
+        .renewal-premium-table{width:100%;border-collapse:collapse;font-family:"Times New Roman",Times,serif;font-size:10.7pt}
+        .renewal-premium-table td{padding:1.2mm 1mm;vertical-align:top}
+        .renewal-premium-table td:nth-child(1){width:36%}.renewal-premium-table td:nth-child(2){width:3%;text-align:center}
+        .renewal-premium-table td:nth-child(3){width:38%}.renewal-premium-table td:nth-child(4){width:23%;text-align:right;white-space:nowrap}
+        .renewal-premium-table tr.renewal-subtotal td{padding-top:2mm;border-top:1px solid #777;font-weight:700}
+        .renewal-page-two .renewal-logo{margin-bottom:3.5mm}
+        .renewal-net-row{display:grid;grid-template-columns:72% 4% 24%;margin:1.8mm 0;align-items:baseline}
+        .renewal-net-row strong{text-align:right;white-space:nowrap;font-weight:400}
+        .renewal-net-total{border-top:1px solid #555;padding-top:1.5mm;font-weight:700}.renewal-net-total strong{font-weight:700}
+        .renewal-signoff{margin-top:18mm;line-height:1.65}.renewal-signer{margin-top:7mm;font-weight:700}
+        .renewal-contact{display:grid;grid-template-columns:17mm 5mm auto;line-height:1.45}
+        .renewal-form-subtitle{font-size:.86rem;font-weight:800;color:#334155;padding:8px 0;margin:4px 0 10px;border-bottom:1px solid #e5eaf0}
+        .renewal-option-name{text-align:center;font-size:10pt;margin-top:1.5mm;font-style:italic}
+        @media(max-width:700px){
+            .renewal-page{width:100%;min-height:0;padding:16px;font-size:10pt}
+            .renewal-logo{width:62mm;max-width:70%}.renewal-title{font-size:11pt;margin-bottom:7mm}
+            .renewal-row{grid-template-columns:38% 3% 59%}.renewal-bullets{margin-left:8mm}
+            .renewal-bullets li{grid-template-columns:40% 4% 56%}.renewal-premium-table{font-size:9pt}
+            .renewal-premium-table td:nth-child(3){width:34%}.renewal-premium-table td:nth-child(4){width:27%}
         }
-
-
+        /* PRINT KHUSUS SURAT PENAWARAN */
+        @media print{
+            @page{size:A4 portrait;margin:0}
+            html,body{margin:0!important;padding:0!important;background:#fff!important}
+            body.print-offer{color:#111!important;font-family:"Times New Roman",Times,serif!important}
+            body.print-offer>header,body.print-offer>main,body.print-offer>#toast,body.print-offer>#mobilePremiumBar,body.print-offer>script{display:none!important}
+            body.print-offer>#offerLetter{display:block!important;visibility:visible!important;position:static!important;width:210mm!important;margin:0!important;padding:0!important;border:0!important;overflow:visible!important;background:#fff!important}
+            body.print-offer #offerLetter *{visibility:visible!important}
+            body.print-offer .renewal-page{display:block!important;width:210mm!important;min-height:297mm!important;margin:0!important;padding:16mm 18mm 15mm!important;background:#fff!important;box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+            body.print-offer .renewal-page-two{break-before:page!important;page-break-before:always!important}
+            body.print-offer .renewal-document+.renewal-document{break-before:page!important;page-break-before:always!important}
+            body.print-offer .renewal-premium-table tr,body.print-offer .renewal-net-lines,body.print-offer .renewal-signoff{break-inside:avoid;page-break-inside:avoid}
+        }
 
         /* ==========================================================================
            PRINT STYLES (Saat dicetak atau Save as PDF)
@@ -897,14 +876,20 @@
                             <input type="text" id="namaTertanggung" placeholder="Contoh: Bpk. Budi Santoso" oninput="handleSharedInput()">
                         </div>
                         <div class="form-group">
-                            <label for="merkKendaraan">Merk / Tipe / Tahun <span style="font-weight:400; color:#64748b;">(Opsional)</span></label>
-                            <input type="text" id="merkKendaraan" placeholder="Contoh: Toyota Avanza G 2024" oninput="handleSharedInput()">
+                            <label for="merkKendaraan">Merek / Model Kendaraan</label>
+                            <input type="text" id="merkKendaraan" placeholder="Contoh: Toyota Raize 1.0GR" oninput="handleSharedInput()">
                         </div>
                     </div>
 
+                    <div class="form-grid renewal-vehicle-details">
+                        <div class="form-group"><label for="jenisKendaraanSurat">Jenis Kendaraan (SUV / Sedan / MPV)</label><input type="text" id="jenisKendaraanSurat" placeholder="Contoh: SUV" oninput="handleSharedInput()"></div>
+                        <div class="form-group"><label for="warnaKendaraan">Warna Kendaraan</label><input type="text" id="warnaKendaraan" placeholder="Contoh: Hitam Putih" oninput="handleSharedInput()"></div>
+                        <div class="form-group"><label for="tahunPembuatan">Tahun Pembuatan / Transmisi</label><input type="text" id="tahunPembuatan" placeholder="Contoh: 2021 / Matic" oninput="handleSharedInput()"></div>
+                        <div class="form-group"><label for="nomorPolisi">Nomor Polisi</label><input type="text" id="nomorPolisi" placeholder="Contoh: B 1329 HFE" oninput="handleSharedInput()"></div>
+                    </div>
                     <div class="form-grid">
                         <div class="form-group">
-                            <label for="vehicleType">Jenis Kendaraan</label>
+                            <label for="vehicleType">Klasifikasi Kendaraan untuk Tarif</label>
                             <select id="vehicleType" onchange="handleSharedInput()">
                                 <option value="NON_BUS_TRUK">Non Bus &amp; Non Truk (Mobil Penumpang)</option>
                                 <option value="TRUK_PICKUP">Truk &amp; Pick-Up (Kategori 6)</option>
@@ -1284,39 +1269,32 @@
 
             <!-- DATA SURAT PENAWARAN -->
             <section class="card no-print" id="sectionOffer">
-                <div class="card-header">
-                    <h2><span class="step-badge">5</span> Data Surat Penawaran</h2>
-                </div>
-                <div class="card-body">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="offerCity">Kota Surat</label>
-                            <input type="text" id="offerCity" value="Jakarta" oninput="handleSharedInput()">
-                        </div>
-                        <div class="form-group">
-                            <label for="offerDate">Tanggal Surat</label>
-                            <input type="text" id="offerDate" oninput="handleSharedInput()" placeholder="Contoh: 11 Desember 2026">
-                        </div>
-                        <div class="form-group">
-                            <label for="offerRecipient">Kepada Yth.</label>
-                            <input type="text" id="offerRecipient" placeholder="Nama penerima penawaran" oninput="handleSharedInput()">
-                        </div>
-                        <div class="form-group">
-                            <label for="offerRecipientTitle">Sapaan / Jabatan</label>
-                            <input type="text" id="offerRecipientTitle" value="Bapak/Ibu" oninput="handleSharedInput()">
-                        </div>
-                        <div class="form-group">
-                            <label for="offerPhone">Nomor Telepon / WhatsApp</label>
-                            <input type="text" id="offerPhone" value="021-7373380 / 0889 300 8000" oninput="handleSharedInput()">
-                        </div>
-                        <div class="form-group">
-                            <label for="offerSigner">Nama Petugas / Penanda Tangan</label>
-                            <input type="text" id="offerSigner" value="Putra" oninput="handleSharedInput()">
-                        </div>
-                    </div>
-                    <p class="sub-label">Data ini akan tampil pada surat penawaran yang dicetak. Kosongkan nama penerima jika belum ditentukan.</p>
-                </div>
-            </section>
+<div class="card-header"><h2><span class="step-badge">5</span> Data Polis &amp; Penawaran Perpanjangan</h2></div>
+<div class="card-body">
+<div class="renewal-form-subtitle">Informasi polis dan masa pertanggungan</div>
+<div class="form-grid">
+<div class="form-group"><label for="nomorPolis">Nomor Polis</label><input type="text" id="nomorPolis" placeholder="Contoh: 12.500.0023.31321" oninput="handleSharedInput()"></div>
+<div class="form-group"><label for="tanggalAkhirPolis">Tanggal Berakhir Polis</label><input type="text" id="tanggalAkhirPolis" placeholder="Contoh: 17 Desember 2026" oninput="handleSharedInput()"></div>
+<div class="form-group"><label for="periodeMulai">Periode Pertanggungan Mulai</label><input type="text" id="periodeMulai" placeholder="Contoh: 17/12/2026" oninput="handleSharedInput()"></div>
+<div class="form-group"><label for="periodeAkhir">Periode Pertanggungan Sampai</label><input type="text" id="periodeAkhir" placeholder="Contoh: 17/12/2027" oninput="handleSharedInput()"></div>
+<div class="form-group full-width"><label for="alamatTertanggung">Alamat Tertanggung</label><input type="text" id="alamatTertanggung" placeholder="Alamat lengkap tertanggung" oninput="handleSharedInput()"></div>
+</div>
+<div class="renewal-form-subtitle">Risiko sendiri sesuai ketentuan polis</div>
+<div class="form-grid">
+<div class="form-group"><label for="ownRiskStdPartial">Risiko sendiri standar - kerugian sebagian (Rp)</label><input type="number" id="ownRiskStdPartial" min="0" step="1000" value="300000" oninput="handleSharedInput()"></div>
+<div class="form-group"><label for="ownRiskStdTotalPct">Risiko sendiri standar - total loss / pencurian (%)</label><input type="number" id="ownRiskStdTotalPct" min="0" step="0.5" value="5" oninput="handleSharedInput()"></div>
+<div class="form-group"><label for="ownRiskExtPartial">Risiko sendiri perluasan - kerugian sebagian (Rp)</label><input type="number" id="ownRiskExtPartial" min="0" step="1000" value="500000" oninput="handleSharedInput()"></div>
+<div class="form-group"><label for="ownRiskExtTotalPct">Risiko sendiri perluasan - total loss / pencurian (%)</label><input type="number" id="ownRiskExtTotalPct" min="0" step="0.5" value="10" oninput="handleSharedInput()"></div>
+</div>
+<div class="renewal-form-subtitle">Informasi petugas dan kontak pada surat</div>
+<div class="form-grid">
+<div class="form-group"><label for="offerSigner">Nama Petugas / Penanda Tangan</label><input type="text" id="offerSigner" value="Putra" oninput="handleSharedInput()"></div>
+<div class="form-group"><label for="offerPhone">Telepon</label><input type="text" id="offerPhone" value="021-7373380" oninput="handleSharedInput()"></div>
+<div class="form-group"><label for="offerWhatsapp">WhatsApp</label><input type="text" id="offerWhatsapp" value="082273180330" oninput="handleSharedInput()"></div>
+<div class="form-group"><label for="offerEmail">Email</label><input type="text" id="offerEmail" value="msa.bintaro@sinarmas.id" oninput="handleSharedInput()"></div>
+</div>
+<p class="sub-label">Data ini akan dicetak pada surat perpanjangan. Nilai risiko sendiri dan kontak petugas dapat disesuaikan sebelum Generate.</p>
+</div></section>
 
             
 
@@ -1444,43 +1422,46 @@
 
     </main>
 
-    <!-- SURAT PENAWARAN: hanya ditampilkan saat cetak surat -->
-    <section id="offerLetter" aria-label="Surat Penawaran Asuransi">
-        <div class="offer-head">
-            <div class="offer-brand"><div class="offer-logo">S</div><div><strong>asuransi<br><span>sinar mas</span></strong></div></div>
-            <div id="offerDateLine" class="offer-date"></div>
+    <!-- SURAT PENAWARAN PERPANJANGAN - FORMAT PDF REFERENSI -->
+    <section id="offerLetter" aria-label="Surat Penawaran Perpanjangan Asuransi Kendaraan Bermotor">
+        <div class="renewal-page renewal-page-one">
+            <img class="renewal-logo" src="data:image/jpeg;base64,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" alt="Asuransi Sinar Mas">
+            <div class="renewal-title"><div>SURAT PENAWARAN PERPANJANGAN</div><div>ASURANSI KENDARAAN BERMOTOR</div><div>NO.POLIS <span id="letterPolicyNo"></span></div></div>
+            <p class="renewal-intro">Sehubungan akan berakhirnya polis tersebut diatas pada tanggal <strong id="letterExpiryDate"></strong> dengan ini kami informasikan bahwa tarif premi asuransi kendaraan bermotor sesuai ketentuan dari Otoritas Jasa Keuangan (OJK) dengan data sebagai berikut :</p>
+            <div class="renewal-row"><span class="renewal-label">Nama Tertanggung</span><span class="renewal-colon">:</span><span id="letterInsuredName"></span></div>
+            <div class="renewal-row renewal-address-row"><span class="renewal-label">Alamat Tertanggung</span><span class="renewal-colon">:</span><span id="letterInsuredAddress"></span></div>
+            <div class="renewal-row"><span class="renewal-label">Jangka Waktu Pertanggungan</span><span class="renewal-colon">:</span><span id="letterPeriod"></span></div>
+            <div class="renewal-row renewal-section-label"><span class="renewal-label">Obyek Pertanggungan</span><span class="renewal-colon">:</span><span></span></div>
+            <ul class="renewal-bullets">
+                <li><span>Jenis Kendaraan</span><span>:</span><span id="letterVehicleBody"></span></li>
+                <li><span>Merek Kendaraan</span><span>:</span><span id="letterVehicleMake"></span></li>
+                <li><span>Warna Kendaraan</span><span>:</span><span id="letterVehicleColor"></span></li>
+                <li><span>Tahun Pembuatan</span><span>:</span><span id="letterVehicleYear"></span></li>
+                <li><span>No. Polisi</span><span>:</span><span id="letterVehiclePlate"></span></li>
+            </ul>
+            <div class="renewal-row renewal-section-label"><span class="renewal-label">Kondisi Pertanggungan</span><span class="renewal-colon">:</span><span></span></div>
+            <ul class="renewal-bullets compact"><li id="letterCoverage"></li></ul>
+            <div class="renewal-row renewal-section-label"><span class="renewal-label">Risiko Sendiri Jaminan Standar</span><span class="renewal-colon">:</span><span></span></div>
+            <ul class="renewal-bullets compact"><li>Kerugian Sebagian <span id="letterOwnRiskStdPartial"></span> per kejadian</li><li>Kerugian Total/Pencurian <span id="letterOwnRiskStdTotal"></span> dari HP</li></ul>
+            <div class="renewal-row renewal-section-label"><span class="renewal-label">Risiko Sendiri Jaminan Perluasan</span><span class="renewal-colon">:</span><span></span></div>
+            <ul class="renewal-bullets compact"><li>Kerugian Sebagian <span id="letterOwnRiskExtPartial"></span> per kejadian</li><li>Kerugian Total/Pencurian <span id="letterOwnRiskExtTotal"></span> dari HP</li></ul>
+            <div class="renewal-row renewal-amount"><span class="renewal-label">Harga Pertanggungan (HP)</span><span class="renewal-colon">:</span><span id="letterHP"></span></div>
+            <div class="renewal-row renewal-amount"><span class="renewal-label">Rate Kategori</span><span class="renewal-colon">:</span><span id="letterRate"></span></div>
+            <div class="renewal-premium-heading">Perhitungan Premi :</div>
+            <table class="renewal-premium-table"><tbody id="letterPremiumRows"></tbody><tfoot><tr class="renewal-subtotal"><td colspan="3">Total premi</td><td id="letterSubtotal"></td></tr></tfoot></table>
         </div>
-        <div class="offer-recipient">
-            <strong>Kepada Yth.</strong><br>
-            <span id="offerRecipientLine"></span><br>
-            Di Tempat
-        </div>
-        <p class="offer-subject"><strong>Perihal&nbsp;&nbsp;&nbsp;&nbsp;: Penawaran Asuransi Kendaraan Bermotor</strong></p>
-        <p>Dengan hormat,</p>
-        <p class="offer-intro">Sebelumnya kami sampaikan terima kasih atas kepercayaan Bapak/Ibu terhadap perusahaan kami untuk mengasuransikan kendaraan di PT. Asuransi Sinar Mas. Bersama ini kami sampaikan penawaran asuransi kendaraan bermotor dengan Term / Condition sebagai berikut:</p>
-        <table class="offer-info">
-            <tr><td>Jenis Kendaraan / Tahun</td><td>:</td><td id="offerVehicle"></td></tr>
-            <tr><td>Harga Pertanggungan</td><td>:</td><td id="offerUP"></td></tr>
-        </table>
-        <p class="offer-condition"><strong>Kondisi Pertanggungan : <span id="offerCoverage"></span></strong></p>
-        <p><strong>Jaminan</strong></p>
-        <ul id="offerGuarantees" class="offer-list"></ul>
-        <p class="offer-condition"><strong>Risiko Sendiri Jaminan Standar :</strong></p>
-        <ul class="offer-list">
-            <li>Kerugian Sebagian Rp. 300.000,- per kejadian</li>
-            <li>Kerugian Total / Pencurian 5% dari harga pertanggungan</li>
-        </ul>
-        <p>Rate Dasar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <span id="offerRate"></span></p>
-        <h3 class="offer-section-title">Perhitungan Premi :</h3>
-        <table class="offer-premium-table">
-            <tbody id="offerPremiumRows"></tbody>
-            <tfoot id="offerPremiumTotals"></tfoot>
-        </table>
-        <p class="offer-disclaimer">*) Harga pada penawaran produk asuransi ini merupakan ilustrasi dari harga asuransi Anda sebelum mendapatkan informasi yang sebenarnya terkait informasi kendaraan Anda.</p>
-        <p class="offer-closing">Demikianlah surat penawaran ini kami buat untuk dapat dipelajari. Jika terdapat hal-hal yang perlu ditanyakan silakan hubungi kami di nomor <span id="offerContact"></span>. Atas perhatian dan kepercayaannya kami ucapkan terima kasih.</p>
-        <div class="offer-signatures">
-            <div><p>Hormat kami,</p><br><br><strong id="offerSignerLine"></strong><br>Asuransi Sinar Mas</div>
-            <div><p>Diterima dan disetujui,</p><br><br><strong>________________________</strong><br>Nama / Tanda Tangan Tertanggung</div>
+        <div class="renewal-page renewal-page-two">
+            <img class="renewal-logo" src="data:image/jpeg;base64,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" alt="Asuransi Sinar Mas">
+            <div class="renewal-net-lines">
+                <div class="renewal-net-row"><span id="letterDiscountLabel">Diskon</span><span>=</span><strong id="letterDiscountAmount"></strong></div>
+                <div class="renewal-net-row"><span>Admin</span><span>=</span><strong id="letterAdmin"></strong></div>
+                <div class="renewal-net-row renewal-net-total"><span>Total nett premi</span><span>=</span><strong id="letterNettTotal"></strong></div>
+            </div>
+            <div class="renewal-signoff"><div>Hormat Kami,</div><div class="renewal-signer" id="letterSigner"></div><div>PT. Asuransi Sinar Mas</div>
+                <div class="renewal-contact"><span>Telepon</span><span>:</span><span id="letterPhone"></span></div>
+                <div class="renewal-contact"><span>WA</span><span>:</span><span id="letterWhatsapp"></span></div>
+                <div class="renewal-contact"><span>Email</span><span>:</span><span id="letterEmail"></span></div>
+            </div>
         </div>
     </section>
 
@@ -1529,6 +1510,27 @@
         };
 
         // 2. HELPER FORMATTING ANGKA & RUPIAH
+        const OPTION_SELECTOR='.left-column input, .left-column select';
+        const SHARED_OPTION_FIELD_IDS=new Set(['namaTertanggung','merkKendaraan','jenisKendaraanSurat','warnaKendaraan','tahunPembuatan','nomorPolisi','vehicleType','region','hargaPertanggungan','umurKendaraan','nomorPolis','tanggalAkhirPolis','periodeMulai','periodeAkhir','alamatTertanggung','ownRiskStdPartial','ownRiskStdTotalPct','ownRiskExtPartial','ownRiskExtTotalPct','offerSigner','offerPhone','offerWhatsapp','offerEmail']);
+        let offerOptions=[];let activeOfferOptionId=null;let optionSequence=1;let restoringOfferOption=false;
+        function cloneOfferData(data){return data?JSON.parse(JSON.stringify(data)):null}
+        function captureOfferOptionState(){const state={};document.querySelectorAll(OPTION_SELECTOR).forEach((el,index)=>{if(el.id&&SHARED_OPTION_FIELD_IDS.has(el.id))return;const key=el.id?'id:'+el.id:'index:'+index;state[key]=(el.type==='radio'||el.type==='checkbox')?el.checked:el.value;});return state;}
+        function applyOfferOptionState(state){document.querySelectorAll(OPTION_SELECTOR).forEach((el,index)=>{if(el.id&&SHARED_OPTION_FIELD_IDS.has(el.id))return;const key=el.id?'id:'+el.id:'index:'+index;if(!Object.prototype.hasOwnProperty.call(state,key))return;if(el.type==='radio'||el.type==='checkbox')el.checked=state[key];else el.value=state[key];});const ids=['chkBanjir','chkGempa','chkSrcc','chkTeror','chkTjh','chkPa','chkTjhPass'],boxes=['boxBanjir','boxGempa','boxSrcc','boxTeror','boxTjh','boxPa','boxTjhPass'];ids.forEach((id,i)=>{const el=document.getElementById(id);if(el)toggleRider(boxes[i],el.checked);});toggleCustomRate();}
+        function activeOfferOption(){return offerOptions.find(o=>o.id===activeOfferOptionId)||null}
+        function syncOfferOption(){if(restoringOfferOption||!offerOptions.length)return;const o=activeOfferOption();if(!o)return;o.state=captureOfferOptionState();o.data=cloneOfferData(window.currentOfferData);o.whatsapp=lastCalculationSummaryText||'';}
+        function renderOfferOptionTabs(){const tabs=document.getElementById('optionTabs');if(!tabs)return;tabs.innerHTML='';offerOptions.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='option-tab'+(o.id===activeOfferOptionId?' active':'');b.textContent=o.name;b.setAttribute('role','tab');b.setAttribute('aria-selected',o.id===activeOfferOptionId?'true':'false');b.onclick=()=>switchOfferOption(o.id);tabs.appendChild(b);});const a=activeOfferOption(),title=document.getElementById('optionTitle'),totals=document.getElementById('optionTotals');if(title)title.textContent=a?a.name:'Opsi Penawaran';if(totals)totals.innerHTML=offerOptions.map(o=>'<div class="summary-row"><div class="label"><strong>'+escapeOfferText(o.name)+'</strong></div><div class="value option-total">'+(o.data?formatRupiah(o.data.grandTotal):'—')+'</div></div>').join('');}
+        function restoreOfferOptionState(state){restoringOfferOption=true;applyOfferOptionState(state||{});restoringOfferOption=false;calculateAll();renderOfferOptionTabs();}
+        function switchOfferOption(id){if(id===activeOfferOptionId)return;syncOfferOption();const o=offerOptions.find(x=>x.id===id);if(!o)return;activeOfferOptionId=id;restoreOfferOptionState(o.state);}
+        function addOfferOption(){syncOfferOption();const src=activeOfferOption();if(!src)return;const id='offer-option-'+(++optionSequence);offerOptions.push({id,name:'Opsi '+(offerOptions.length+1),state:JSON.parse(JSON.stringify(src.state)),data:cloneOfferData(src.data),whatsapp:src.whatsapp||''});activeOfferOptionId=id;restoreOfferOptionState(offerOptions[offerOptions.length-1].state);showToast('Opsi baru ditambahkan.');}
+        function duplicateOfferOption(){addOfferOption()}
+        function renameOfferOption(){const o=activeOfferOption();if(!o)return;const name=prompt('Nama opsi:',o.name);if(name&&name.trim()){o.name=name.trim();renderOfferOptionTabs();}}
+        function removeOfferOption(){if(offerOptions.length<=1){showToast('Minimal harus ada satu opsi.');return;}const o=activeOfferOption();if(!o||!confirm('Hapus '+o.name+'?'))return;const i=offerOptions.findIndex(x=>x.id===activeOfferOptionId);offerOptions.splice(i,1);const n=offerOptions[Math.max(0,i-1)];activeOfferOptionId=n.id;restoreOfferOptionState(n.state);}
+        function initializeOfferOptions(){offerOptions=[{id:'offer-option-1',name:'Opsi 1',state:captureOfferOptionState(),data:null,whatsapp:''}];activeOfferOptionId='offer-option-1';optionSequence=1;calculateAll();syncOfferOption();renderOfferOptionTabs();}
+        function collectOfferOptions(){syncOfferOption();return offerOptions.map(o=>({...o,data:cloneOfferData(o.data)}));}
+        function handleSharedInput(){if(restoringOfferOption||!offerOptions.length){calculateAll();return;}const current=activeOfferOptionId;calculateAll();const activeState=captureOfferOptionState(),all=[...offerOptions];restoringOfferOption=true;all.forEach(o=>{activeOfferOptionId=o.id;applyOfferOptionState(o.state);calculateAll();o.state=captureOfferOptionState();o.data=cloneOfferData(window.currentOfferData);o.whatsapp=lastCalculationSummaryText||'';});activeOfferOptionId=current;applyOfferOptionState(activeState);restoringOfferOption=false;calculateAll();renderOfferOptionTabs();}
+        function resetForm(){document.querySelectorAll('.left-column input').forEach(el=>{if(el.type==='radio'||el.type==='checkbox')el.checked=el.defaultChecked;else el.value=el.defaultValue;});document.querySelectorAll('.left-column select').forEach(el=>{const o=[...el.options].find(x=>x.defaultSelected);if(o)el.value=o.value;});const ids=['chkBanjir','chkGempa','chkSrcc','chkTeror','chkTjh','chkPa','chkTjhPass'],boxes=['boxBanjir','boxGempa','boxSrcc','boxTeror','boxTjh','boxPa','boxTjhPass'];ids.forEach((id,i)=>{const el=document.getElementById(id);if(el)toggleRider(boxes[i],el.checked);});initializeOfferOptions();calculateAll();showToast('Form penawaran dikembalikan ke nilai awal.');}
+        function downloadHTML(){const blob=new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Kalkulator_Premi_Kendaraan_Sinarmas.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);showToast('File HTML siap diunduh.');}
+
         function parseCurrency(str) {
             if (!str) return 0;
             const cleaned = str.toString().replace(/[^0-9]/g, '');
@@ -1917,11 +1919,22 @@
                 up, selectedBaseRate, basePremi, ridersSummary, subtotal,
                 discountPct, discountAmount, adminFee, grandTotal,
                 coverageType: covType, chkBanjir, chkGempa,
-                offerCity: document.getElementById('offerCity')?.value || 'Jakarta',
-                offerDate: document.getElementById('offerDate')?.value || '',
-                offerRecipient: document.getElementById('offerRecipient')?.value || '',
-                offerRecipientTitle: document.getElementById('offerRecipientTitle')?.value || 'Bapak/Ibu',
+                vehicleBodyType: document.getElementById('jenisKendaraanSurat')?.value || '',
+                vehicleColor: document.getElementById('warnaKendaraan')?.value || '',
+                vehicleYear: document.getElementById('tahunPembuatan')?.value || '',
+                vehiclePlate: document.getElementById('nomorPolisi')?.value || '',
+                policyNo: document.getElementById('nomorPolis')?.value || '',
+                policyExpiryDate: document.getElementById('tanggalAkhirPolis')?.value || '',
+                periodStart: document.getElementById('periodeMulai')?.value || '',
+                periodEnd: document.getElementById('periodeAkhir')?.value || '',
+                insuredAddress: document.getElementById('alamatTertanggung')?.value || '',
+                ownRiskStdPartial: Number(document.getElementById('ownRiskStdPartial')?.value || 0),
+                ownRiskStdTotalPct: Number(document.getElementById('ownRiskStdTotalPct')?.value || 0),
+                ownRiskExtPartial: Number(document.getElementById('ownRiskExtPartial')?.value || 0),
+                ownRiskExtTotalPct: Number(document.getElementById('ownRiskExtTotalPct')?.value || 0),
                 offerPhone: document.getElementById('offerPhone')?.value || '',
+                offerWhatsapp: document.getElementById('offerWhatsapp')?.value || '',
+                offerEmail: document.getElementById('offerEmail')?.value || '',
                 offerSigner: document.getElementById('offerSigner')?.value || 'Petugas'
             };
             syncOfferOption();
@@ -1994,197 +2007,52 @@
             return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
         }
 
-        function printOfferDocument(cleanup) {
-            let cleaned = false;
-            let fallbackTimer = null;
-            const finish = () => {
-                if (cleaned) return;
-                cleaned = true;
-                window.removeEventListener('afterprint', finish);
-                if (fallbackTimer) window.clearTimeout(fallbackTimer);
-                document.body.classList.remove('print-offer');
-                if (typeof cleanup === 'function') cleanup();
-            };
-            document.body.classList.add('print-offer');
-            window.addEventListener('afterprint', finish, { once: true });
-            try {
-                window.focus();
-                window.print();
-                fallbackTimer = window.setTimeout(finish, 120000);
-            } catch (error) {
-                finish();
-                console.error('Print offer failed:', error);
-                showToast('Dialog cetak tidak dapat dibuka. Gunakan Chrome > Bagikan > Cetak.');
-            }
+        function fillRenewalLetter(root,d,optionName){
+            const setText=(id,value)=>{const el=root.querySelector('#'+id);if(el)el.textContent=(value===undefined||value===null||String(value).trim()==='')?'-':String(value);};
+            const age=(d.ridersSummary||[]).find(x=>x.title==='Loading Usia Kendaraan'),agePremium=age?age.premi:0;
+            const totalRate=d.selectedBaseRate+(d.up>0?(agePremium/d.up)*100:0),basePremium=d.basePremi+agePremium;
+            const start=(d.periodStart||'').trim(),end=(d.periodEnd||'').trim(),period=start&&end?start+' sd '+end:(start||end||'-');
+            setText('letterPolicyNo',d.policyNo);setText('letterExpiryDate',d.policyExpiryDate);setText('letterInsuredName',d.clientName);setText('letterInsuredAddress',d.insuredAddress);setText('letterPeriod',period);
+            setText('letterVehicleBody',d.vehicleBodyType);setText('letterVehicleMake',d.clientCar);setText('letterVehicleColor',d.vehicleColor);setText('letterVehicleYear',d.vehicleYear);setText('letterVehiclePlate',d.vehiclePlate);
+            setText('letterCoverage',d.coverageType==='COMPREHENSIVE'?'Comprehensive':'Total Loss Only (TLO)');
+            setText('letterOwnRiskStdPartial',formatRupiah(d.ownRiskStdPartial)+',-');setText('letterOwnRiskStdTotal',String(d.ownRiskStdTotalPct).replace('.',',')+'%');
+            setText('letterOwnRiskExtPartial',formatRupiah(d.ownRiskExtPartial)+',-');setText('letterOwnRiskExtTotal',String(d.ownRiskExtTotalPct).replace('.',',')+'%');
+            setText('letterHP',formatRupiah(d.up)+',-');setText('letterRate',formatPercent(totalRate));
+            const cover=d.coverageType==='COMPREHENSIVE'?'Comprehensive':'Total Loss Only';
+            const rows=['<tr><td>'+cover+'</td><td>:</td><td>'+formatPercent(totalRate)+' x '+formatRupiah(d.up)+',-</td><td>= '+formatRupiah(basePremium)+',-</td></tr>'];
+            (d.ridersSummary||[]).filter(x=>x.title!=='Loading Usia Kendaraan').forEach(x=>rows.push('<tr><td>'+escapeOfferText(x.title)+'</td><td>:</td><td>'+escapeOfferText(x.desc||'')+'</td><td>= '+formatRupiah(x.premi)+',-</td></tr>'));
+            const body=root.querySelector('#letterPremiumRows');if(body)body.innerHTML=rows.join('');
+            setText('letterSubtotal',formatRupiah(d.subtotal)+',-');setText('letterDiscountLabel','Diskon '+String(d.discountPct).replace('.',',')+'%');
+            setText('letterDiscountAmount',formatRupiah(d.discountAmount)+',-');setText('letterAdmin',formatRupiah(d.adminFee)+',-');setText('letterNettTotal',formatRupiah(d.grandTotal)+',-');
+            setText('letterSigner',d.offerSigner);setText('letterPhone',d.offerPhone);setText('letterWhatsapp',d.offerWhatsapp);setText('letterEmail',d.offerEmail);
+            const title=root.querySelector('.renewal-title');if(title&&optionName){const x=document.createElement('div');x.className='renewal-option-name';x.textContent=optionName;title.appendChild(x);}
         }
 
-        function generateOfferLetter() {
-            try {
+        function printOfferDocument(cleanup){
+            let done=false,timer=null;
+            const finish=()=>{if(done)return;done=true;window.removeEventListener('afterprint',finish);if(timer)clearTimeout(timer);document.body.classList.remove('print-offer');if(typeof cleanup==='function')cleanup();};
+            document.body.classList.add('print-offer');window.addEventListener('afterprint',finish,{once:true});
+            try{window.focus();window.print();timer=setTimeout(finish,120000);}catch(error){finish();console.error(error);showToast('Dialog cetak tidak dapat dibuka. Coba Chrome > Bagikan > Cetak.');}
+        }
+
+        function generateOfferLetter(){
+            try{
                 calculateAll();
-                const options = collectOfferOptions();
-                if (options.length > 1) {
-                    printMultipleOfferLetters(options);
-                    return;
-                }
-
-                const d = window.currentOfferData;
-                if (!d || !d.up) {
-                    showToast('Masukkan harga pertanggungan terlebih dahulu.');
-                    return;
-                }
-
-                const today = new Date();
-                const dateText = d.offerDate.trim() || today.toLocaleDateString('id-ID', {
-                    day:'numeric', month:'long', year:'numeric'
-                });
-
-                document.getElementById('offerDateLine').textContent =
-                    `${escapeOfferText(d.offerCity)}, ${escapeOfferText(dateText)}`;
-                const recipient = d.offerRecipient.trim();
-                document.getElementById('offerRecipientLine').textContent =
-                    recipient ? `${d.offerRecipientTitle} ${recipient}` : 'Calon Tertanggung';
-                document.getElementById('offerVehicle').textContent = d.clientCar || '-';
-                document.getElementById('offerUP').textContent = `${formatRupiah(d.up)},-`;
-                document.getElementById('offerCoverage').textContent =
-                    d.coverageType === 'COMPREHENSIVE'
-                        ? 'Simas Mobil Jaminan Comprehensive'
-                        : 'Simas Mobil Jaminan Total Loss Only (TLO)';
-
-                // Loading usia digabung ke rate dasar, tidak ditampilkan sebagai baris tersendiri.
-                const ageLoadingItem = d.ridersSummary.find(r => r.title === 'Loading Usia Kendaraan');
-                const ageLoadingPremium = ageLoadingItem ? ageLoadingItem.premi : 0;
-                const offerTotalRate = d.selectedBaseRate + (d.up > 0 ? (ageLoadingPremium / d.up) * 100 : 0);
-                const offerBasePremium = d.basePremi + ageLoadingPremium;
-
-                document.getElementById('offerRate').textContent = formatPercent(offerTotalRate);
-                document.getElementById('offerContact').textContent = d.offerPhone || '-';
-                document.getElementById('offerSignerLine').textContent = d.offerSigner || 'Petugas';
-
-                const guarantees = [
-                    d.coverageType === 'COMPREHENSIVE' ? 'Comprehensive' : 'Total Loss Only (TLO)'
-                ];
-                d.ridersSummary.forEach(r => guarantees.push(
-                    r.title + (r.title.includes('TJH') ? ` (${r.desc})` : '')
-                ));
-                if (d.chkBanjir || d.chkGempa) {
-                    guarantees.push('Risiko sendiri perluasan Banjir / Gempa: 10% dari klaim yang disetujui, minimum Rp 500.000,- per kejadian.');
-                }
-                document.getElementById('offerGuarantees').innerHTML =
-                    guarantees.map(x => `<li>${escapeOfferText(x)}</li>`).join('');
-
-                const rows = [];
-                rows.push(`<tr><td>${d.coverageType === 'COMPREHENSIVE' ? 'Comprehensive' : 'Total Loss Only (TLO)'}</td><td>:</td><td>${formatPercent(offerTotalRate)} × ${formatRupiah(d.up)}</td><td>= ${formatRupiah(offerBasePremium)}</td></tr>`);
-                d.ridersSummary.filter(r => r.title !== 'Loading Usia Kendaraan').forEach(r => {
-                    rows.push(`<tr><td>${escapeOfferText(r.title)}</td><td>:</td><td>${escapeOfferText(r.desc || '')}</td><td>= ${formatRupiah(r.premi)}</td></tr>`);
-                });
-                document.getElementById('offerPremiumRows').innerHTML = rows.join('');
-
-                const totals = [];
-                totals.push(`<tr class="offer-total"><td colspan="3">Total Premi Sebelum biaya admin</td><td>= ${formatRupiah(d.subtotal)}</td></tr>`);
-                if (d.discountPct > 0) {
-                    totals.push(`<tr><td colspan="3">Diskon (${d.discountPct.toLocaleString('id-ID')}%)</td><td>= - ${formatRupiah(d.discountAmount)}</td></tr>`);
-                }
-                if (d.adminFee > 0) {
-                    totals.push(`<tr><td colspan="3">Biaya Administrasi</td><td>= ${formatRupiah(d.adminFee)}</td></tr>`);
-                }
-                totals.push(`<tr class="offer-total"><td colspan="3">Total Premi</td><td>= ${formatRupiah(d.grandTotal)}</td></tr>`);
-                document.getElementById('offerPremiumTotals').innerHTML = totals.join('');
-
-                // Klik tombol merah langsung membuka dialog cetak untuk format surat asli.
-                printOfferDocument();
-            } catch (error) {
-                console.error('Generate surat penawaran gagal:', error);
-                showToast('Gagal membuat surat penawaran: ' + (error && error.message ? error.message : 'periksa input.'));
-            }
+                const options=collectOfferOptions();
+                if(options.length>1){printMultipleOfferLetters(options);return;}
+                const data=window.currentOfferData;
+                if(!data||!data.up){showToast('Isi Harga Pertanggungan terlebih dahulu.');return;}
+                const base=ensureOfferLetterTemplate();fillRenewalLetter(base,data);printOfferDocument();
+            }catch(error){console.error('Generate Surat Perpanjangan gagal:',error);showToast('Generate gagal: '+(error&&error.message?error.message:'periksa input penawaran.'));}
         }
 
-        function ensureOfferLetterTemplate() {
-            const base = document.getElementById('offerLetter');
-            if (!base) throw new Error('Template surat penawaran tidak ditemukan.');
-            if (!window.offerLetterTemplateHTML) window.offerLetterTemplateHTML = base.innerHTML;
-            return base;
+        function printMultipleOfferLetters(options){
+            const usable=options.filter(x=>x.data&&x.data.up>0);
+            if(!usable.length){showToast('Isi Harga Pertanggungan terlebih dahulu.');return;}
+            const base=ensureOfferLetterTemplate(),original=window.offerLetterTemplateHTML||base.innerHTML,fragment=document.createDocumentFragment();
+            usable.forEach(option=>{const doc=document.createElement('div');doc.className='renewal-document';doc.innerHTML=original;fillRenewalLetter(doc,option.data,option.name);fragment.appendChild(doc);});
+            base.innerHTML='';base.appendChild(fragment);printOfferDocument(()=>{base.innerHTML=original;});
         }
-
-        function printMultipleOfferLetters(options) {
-            const usable = options.filter(option => option.data && option.data.up > 0);
-            if (!usable.length) {
-                showToast('Masukkan harga pertanggungan terlebih dahulu.');
-                return;
-            }
-
-            const base = ensureOfferLetterTemplate();
-            const template = window.offerLetterTemplateHTML;
-            const fragment = document.createDocumentFragment();
-
-            usable.forEach(option => {
-                const data = option.data;
-                const page = document.createElement('section');
-                page.className = 'offer-option';
-                page.innerHTML = template;
-                page.querySelector('.offer-head').insertAdjacentHTML(
-                    'afterend',
-                    '<h2 class="offer-option-title">' + escapeOfferText(option.name) + '</h2>'
-                );
-                page.querySelector('#offerDateLine').textContent =
-                    (data.offerCity || 'Jakarta') + ', ' + (data.offerDate.trim() ||
-                    new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' }));
-                page.querySelector('#offerRecipientLine').textContent =
-                    data.offerRecipient.trim() ? data.offerRecipientTitle + ' ' + data.offerRecipient.trim() : 'Calon Tertanggung';
-                page.querySelector('#offerVehicle').textContent = data.clientCar || '-';
-                page.querySelector('#offerUP').textContent = formatRupiah(data.up) + ',-';
-                page.querySelector('#offerCoverage').textContent = data.coverageType === 'COMPREHENSIVE'
-                    ? 'Simas Mobil Jaminan Comprehensive'
-                    : 'Simas Mobil Jaminan Total Loss Only (TLO)';
-
-                const ageItem = data.ridersSummary.find(item => item.title === 'Loading Usia Kendaraan');
-                const agePremium = ageItem ? ageItem.premi : 0;
-                const totalRate = data.selectedBaseRate + (data.up ? (agePremium / data.up) * 100 : 0);
-                page.querySelector('#offerRate').textContent = formatPercent(totalRate);
-                page.querySelector('#offerContact').textContent = data.offerPhone || '-';
-                page.querySelector('#offerSignerLine').textContent = data.offerSigner || 'Petugas';
-
-                const guarantees = [data.coverageType === 'COMPREHENSIVE' ? 'Comprehensive' : 'Total Loss Only (TLO)'];
-                data.ridersSummary.forEach(item => guarantees.push(
-                    item.title + (item.title.includes('TJH') ? ' (' + item.desc + ')' : '')
-                ));
-                if (data.chkBanjir || data.chkGempa) {
-                    guarantees.push('Risiko sendiri perluasan Banjir / Gempa: 10% dari klaim yang disetujui, minimum Rp 500.000,- per kejadian.');
-                }
-                page.querySelector('#offerGuarantees').innerHTML =
-                    guarantees.map(item => '<li>' + escapeOfferText(item) + '</li>').join('');
-
-                const rows = [];
-                rows.push('<tr><td>' +
-                    (data.coverageType === 'COMPREHENSIVE' ? 'Comprehensive' : 'Total Loss Only (TLO)') +
-                    '</td><td>:</td><td>' + formatPercent(totalRate) + ' × ' + formatRupiah(data.up) +
-                    '</td><td>= ' + formatRupiah(data.basePremi + agePremium) + '</td></tr>');
-                data.ridersSummary.filter(item => item.title !== 'Loading Usia Kendaraan').forEach(item => {
-                    rows.push('<tr><td>' + escapeOfferText(item.title) + '</td><td>:</td><td>' +
-                        escapeOfferText(item.desc || '') + '</td><td>= ' + formatRupiah(item.premi) + '</td></tr>');
-                });
-                page.querySelector('#offerPremiumRows').innerHTML = rows.join('');
-
-                const totals = ['<tr class="offer-total"><td colspan="3">Total Premi Sebelum biaya admin</td><td>= ' +
-                    formatRupiah(data.subtotal) + '</td></tr>'];
-                if (data.discountPct > 0) totals.push('<tr><td colspan="3">Diskon (' +
-                    data.discountPct.toLocaleString('id-ID') + '%)</td><td>= - ' +
-                    formatRupiah(data.discountAmount) + '</td></tr>');
-                if (data.adminFee > 0) totals.push('<tr><td colspan="3">Biaya Administrasi</td><td>= ' +
-                    formatRupiah(data.adminFee) + '</td></tr>');
-                totals.push('<tr class="offer-total"><td colspan="3">Total Premi</td><td>= ' +
-                    formatRupiah(data.grandTotal) + '</td></tr>');
-                page.querySelector('#offerPremiumTotals').innerHTML = totals.join('');
-                fragment.appendChild(page);
-            });
-
-            const originalTemplate = base.innerHTML;
-            base.innerHTML = '';
-            base.appendChild(fragment);
-            printOfferDocument(() => {
-                base.innerHTML = originalTemplate;
-            });
-        }
-
 
         function goToQuotationStep(sectionId) {
             const target = document.getElementById(sectionId);
