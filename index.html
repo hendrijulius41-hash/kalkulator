@@ -658,7 +658,46 @@
         .offer-closing { text-align:justify; margin:24px 0; }
         .offer-signatures { display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:36px; }
         .offer-signatures > div:last-child { text-align:center; }
-/* Offer print rules are defined in the preview block below. */
+        /* PRINT KHUSUS SURAT PENAWARAN */
+        @media print {
+            @page { size: A4; margin: 12mm; }
+            html, body {
+                width: 100% !important; min-height: 0 !important;
+                margin: 0 !important; padding: 0 !important;
+                background: #fff !important; color: #111 !important;
+            }
+            body.print-offer {
+                font-family: Arial, Helvetica, sans-serif !important;
+                font-size: 11pt !important; line-height: 1.55 !important;
+            }
+            body.print-offer > header,
+            body.print-offer > main,
+            body.print-offer > #toast,
+            body.print-offer > #mobilePremiumBar { display: none !important; }
+            body.print-offer > #offerLetter {
+                display: block !important; visibility: visible !important;
+                position: static !important; width: 100% !important;
+                max-width: none !important; height: auto !important;
+                overflow: visible !important; margin: 0 !important; padding: 0 !important;
+                border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+                background: #fff !important; color: #111 !important;
+                font-family: Arial, Helvetica, sans-serif !important;
+            }
+            body.print-offer > #offerLetter * { visibility: visible !important; }
+            body.print-offer #offerLetter .offer-head { margin-bottom: 25px !important; }
+            body.print-offer #offerLetter .offer-premium-table,
+            body.print-offer #offerLetter .offer-signatures {
+                break-inside: avoid !important; page-break-inside: avoid !important;
+            }
+            body.print-offer #offerLetter .offer-option {
+                display: block !important; break-after: page !important; page-break-after: always !important;
+            }
+            body.print-offer #offerLetter .offer-option:last-child {
+                break-after: auto !important; page-break-after: auto !important;
+            }
+        }
+
+
 
         /* ==========================================================================
            PRINT STYLES (Saat dicetak atau Save as PDF)
@@ -1966,20 +2005,16 @@
                 document.body.classList.remove('print-offer');
                 if (typeof cleanup === 'function') cleanup();
             };
-
             document.body.classList.add('print-offer');
             window.addEventListener('afterprint', finish, { once: true });
-
             try {
                 window.focus();
-                // Keep native print call synchronous from the user's Generate button click.
                 window.print();
-                // Only a safety fallback: avoid clearing print mode while mobile print UI is open.
                 fallbackTimer = window.setTimeout(finish, 120000);
             } catch (error) {
                 finish();
-                showToast('Browser tidak dapat membuka dialog cetak. Coba buka kalkulator melalui Chrome.');
                 console.error('Print offer failed:', error);
+                showToast('Dialog cetak tidak dapat dibuka. Gunakan Chrome > Bagikan > Cetak.');
             }
         }
 
@@ -2061,6 +2096,13 @@
                 console.error('Generate surat penawaran gagal:', error);
                 showToast('Gagal membuat surat penawaran: ' + (error && error.message ? error.message : 'periksa input.'));
             }
+        }
+
+        function ensureOfferLetterTemplate() {
+            const base = document.getElementById('offerLetter');
+            if (!base) throw new Error('Template surat penawaran tidak ditemukan.');
+            if (!window.offerLetterTemplateHTML) window.offerLetterTemplateHTML = base.innerHTML;
+            return base;
         }
 
         function printMultipleOfferLetters(options) {
@@ -2194,6 +2236,8 @@
 
         // Inisialisasi kalkulator setelah seluruh elemen halaman siap.
         function initializeCalculatorApp() {
+            const offerLetterBase = document.getElementById('offerLetter');
+            if (offerLetterBase) window.offerLetterTemplateHTML = offerLetterBase.innerHTML;
             calculateAll();
             initializeOfferOptions();
             initializeUxEnhancements();
