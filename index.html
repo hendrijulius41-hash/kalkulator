@@ -1955,6 +1955,34 @@
             return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
         }
 
+        function printOfferDocument(cleanup) {
+            let cleaned = false;
+            let fallbackTimer = null;
+            const finish = () => {
+                if (cleaned) return;
+                cleaned = true;
+                window.removeEventListener('afterprint', finish);
+                if (fallbackTimer) window.clearTimeout(fallbackTimer);
+                document.body.classList.remove('print-offer');
+                if (typeof cleanup === 'function') cleanup();
+            };
+
+            document.body.classList.add('print-offer');
+            window.addEventListener('afterprint', finish, { once: true });
+
+            try {
+                window.focus();
+                // Keep native print call synchronous from the user's Generate button click.
+                window.print();
+                // Only a safety fallback: avoid clearing print mode while mobile print UI is open.
+                fallbackTimer = window.setTimeout(finish, 120000);
+            } catch (error) {
+                finish();
+                showToast('Browser tidak dapat membuka dialog cetak. Coba buka kalkulator melalui Chrome.');
+                console.error('Print offer failed:', error);
+            }
+        }
+
         function generateOfferLetter() {
             try {
                 calculateAll();
@@ -2028,9 +2056,7 @@
                 document.getElementById('offerPremiumTotals').innerHTML = totals.join('');
 
                 // Klik tombol merah langsung membuka dialog cetak untuk format surat asli.
-                document.body.classList.add('print-offer');
-                window.print();
-                window.setTimeout(() => document.body.classList.remove('print-offer'), 1200);
+                printOfferDocument();
             } catch (error) {
                 console.error('Generate surat penawaran gagal:', error);
                 showToast('Gagal membuat surat penawaran: ' + (error && error.message ? error.message : 'periksa input.'));
@@ -2112,19 +2138,9 @@
             const originalTemplate = base.innerHTML;
             base.innerHTML = '';
             base.appendChild(fragment);
-            document.body.classList.add('print-offer');
-
-            let cleaned = false;
-            const finish = () => {
-                if (cleaned) return;
-                cleaned = true;
-                document.body.classList.remove('print-offer');
+            printOfferDocument(() => {
                 base.innerHTML = originalTemplate;
-                window.removeEventListener('afterprint', finish);
-            };
-            window.addEventListener('afterprint', finish, { once: true });
-            window.print();
-            window.setTimeout(finish, 120000);
+            });
         }
 
 
