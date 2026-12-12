@@ -660,16 +660,8 @@
         .offer-signatures > div:last-child { text-align:center; }
         @media print {
             body.print-offer { background:#fff; padding:0; color:#111; font-family:Arial, Helvetica, sans-serif; font-size:11pt; line-height:1.55; }
-            body.print-offer > :not(#offerLetter) { display:none !important; }
-            body.print-offer #offerLetter {
-                display:block !important; visibility:visible !important;
-                position:static !important; width:100% !important; height:auto !important;
-                overflow:visible !important; margin:0 !important; padding:10mm 13mm !important;
-                color:#111 !important; background:#fff !important;
-            }
-            body.print-offer #offerLetter * { visibility:visible !important; }
-            body.print-offer .offer-option { display:block !important; break-after:page; page-break-after:always; }
-            body.print-offer .offer-option:last-child { break-after:auto; page-break-after:auto; }
+            body.print-offer > header, body.print-offer > main, body.print-offer > #toast { display:none !important; }
+            body.print-offer #offerLetter { display:block !important; width:100%; padding:10mm 13mm; }
             body.print-offer .offer-head { margin-bottom:25px; }
             body.print-offer .offer-premium-table { page-break-inside:avoid; }
             body.print-offer .offer-signatures { page-break-inside:avoid; }
@@ -1972,29 +1964,15 @@
 
         function printOfferDocument(cleanup) {
             let cleaned = false;
-            let fallbackTimer = null;
             const finish = () => {
                 if (cleaned) return;
                 cleaned = true;
                 window.removeEventListener('afterprint', finish);
-                if (fallbackTimer) window.clearTimeout(fallbackTimer);
                 if (typeof cleanup === 'function') cleanup();
             };
-
-            document.body.classList.add('print-offer');
-            window.addEventListener('afterprint', finish, { once: true });
-
-            try {
-                window.focus();
-                // Keep native print invocation in the click-handler call chain.
-                window.print();
-                // Fallback only prevents the page remaining in print mode forever
-                // on mobile browsers that do not send an afterprint event.
-                fallbackTimer = window.setTimeout(finish, 120000);
-            } catch (error) {
-                finish();
-                showToast('Browser gagal membuka cetak PDF. Coba buka halaman melalui Chrome lalu ulangi.');
-            }
+            window.addEventListener('afterprint', finish);
+            // Keep window.print() synchronous in the click handler for mobile browser support.
+            window.print();
         }
 
         function generateOfferLetter() {
@@ -2039,6 +2017,7 @@
             if (d.adminFee > 0) totals.push(`<tr><td colspan="3">Biaya Administrasi</td><td>= ${formatRupiah(d.adminFee)}</td></tr>`);
             totals.push(`<tr class="offer-total"><td colspan="3">Total Premi</td><td>= ${formatRupiah(d.grandTotal)}</td></tr>`);
             document.getElementById('offerPremiumTotals').innerHTML = totals.join('');
+            document.body.classList.add('print-offer');
             printOfferDocument(() => document.body.classList.remove('print-offer'));
         }
 
@@ -2383,6 +2362,7 @@
 
             base.innerHTML = '';
             base.appendChild(fragment);
+            document.body.classList.add('print-offer');
             printOfferDocument(() => {
                 document.body.classList.remove('print-offer');
                 base.innerHTML = template;
