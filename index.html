@@ -744,7 +744,7 @@
         .workspace-intro p { color:#65758a; font-size:.9rem; }
         .workspace-status { display:inline-flex; align-items:center; gap:8px; white-space:nowrap; background:#fff; border:1px solid #e3e9f0; border-radius:999px; padding:8px 12px; color:#53647a; font-size:.75rem; font-weight:700; }
         .workspace-status span { width:7px; height:7px; border-radius:50%; background:#16a36a; }
-        .workspace-stepper { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; padding:8px; margin:0 0 16px; background:#e9eef4; border-radius:12px; }
+        .workspace-stepper { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; padding:8px; margin:0 0 16px; background:#e9eef4; border-radius:12px; }
         .step-link { display:flex; align-items:center; justify-content:center; gap:8px; border:1px solid transparent; border-radius:9px; background:transparent; color:#5c6d82; padding:10px 8px; font-size:.82rem; font-weight:700; cursor:pointer; transition:background .18s ease,color .18s ease,box-shadow .18s ease; }
         .step-link span { font-size:.7rem; color:#8b99aa; font-weight:800; }
         .step-link.active { background:#fff; color:#172b43; border-color:#e1e7ee; box-shadow:0 2px 7px rgba(15,35,60,.06); }
@@ -779,6 +779,21 @@
             .workspace-status { white-space:normal; }
         }
 
+    
+        /* Layout refinement: shared vehicle data first, then option-specific settings. */
+        .workspace-stepper { position:sticky; top:8px; z-index:20; }
+        .shared-data-note { padding:10px 12px; border-radius:8px; background:#f8fafc; border:1px solid var(--border-light); margin-top:2px; }
+        #multiOptionCard .card-header { align-items:center; }
+        #multiOptionCard .card-header h2 { display:flex; align-items:center; gap:9px; }
+        #sectionCoverage .category-banner { margin-top:14px; }
+        #referenceRateBody[hidden] { display:none !important; }
+        @media (max-width:960px) { .workspace-stepper { top:0; } }
+        @media (max-width:560px) {
+            .workspace-stepper { grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; padding:5px; }
+            .step-link { justify-content:center; flex-direction:column; gap:2px; padding:8px 2px; font-size:.67rem; }
+            .step-link span { font-size:.62rem; }
+        }
+
     </style>
 </head>
 <body>
@@ -808,20 +823,77 @@
                 <div>
                     <span class="workspace-eyebrow">WORKSPACE • MOTOR VEHICLE</span>
                     <h2>Ruang Kerja Penawaran Premi</h2>
-                    <p>Atur data kendaraan, pilih jaminan, lalu siapkan penawaran dalam satu alur.</p>
+                    <p>Isi data kendaraan satu kali, lalu buat beberapa opsi tanpa mengulang data yang sama.</p>
                 </div>
                 <span class="workspace-status"><span></span> Kalkulator siap digunakan</span>
             </div>
             <nav class="workspace-stepper no-print" aria-label="Tahapan pembuatan penawaran">
-                <button type="button" class="step-link active" data-step-target="sectionVehicle" aria-current="step"><span>01</span> Kendaraan</button>
-                <button type="button" class="step-link" data-step-target="sectionRiders"><span>02</span> Jaminan</button>
-                <button type="button" class="step-link" data-step-target="sectionAdjustments"><span>03</span> Penyesuaian</button>
-                <button type="button" class="step-link" data-step-target="sectionOffer"><span>04</span> Penawaran</button>
+                <button type="button" class="step-link active" data-step-target="sectionVehicle" aria-current="step"><span>01</span> Data</button>
+                <button type="button" class="step-link" data-step-target="multiOptionCard"><span>02</span> Opsi</button>
+                <button type="button" class="step-link" data-step-target="sectionCoverage"><span>03</span> Jaminan</button>
+                <button type="button" class="step-link" data-step-target="sectionAdjustments"><span>04</span> Premi</button>
+                <button type="button" class="step-link" data-step-target="sectionOffer"><span>05</span> Surat</button>
             </nav>
+
+
+            
+            
+            <!-- LANGKAH 1: DATA KENDARAAN & PERTANGGUNGAN -->
+            
+            <section class="card" id="sectionVehicle">
+                <div class="card-header">
+                    <h2><span class="step-badge">1</span> Data Tertanggung &amp; Kendaraan</h2>
+                </div>
+                <div class="card-body">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="namaTertanggung">Nama Tertanggung <span style="font-weight:400; color:#64748b;">(Opsional)</span></label>
+                            <input type="text" id="namaTertanggung" placeholder="Contoh: Bpk. Budi Santoso" oninput="handleSharedInput()">
+                        </div>
+                        <div class="form-group">
+                            <label for="merkKendaraan">Merk / Tipe / Tahun <span style="font-weight:400; color:#64748b;">(Opsional)</span></label>
+                            <input type="text" id="merkKendaraan" placeholder="Contoh: Toyota Avanza G 2024" oninput="handleSharedInput()">
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="vehicleType">Jenis Kendaraan</label>
+                            <select id="vehicleType" onchange="handleSharedInput()">
+                                <option value="NON_BUS_TRUK">Non Bus &amp; Non Truk (Mobil Penumpang)</option>
+                                <option value="TRUK_PICKUP">Truk &amp; Pick-Up (Kategori 6)</option>
+                                <option value="BUS">Bus (Kategori 7)</option>
+                                <option value="RODA_2">Kendaraan Roda 2 / Motor (Kategori 8)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="region">Wilayah Plat Nomor</label>
+                            <select id="region" onchange="handleSharedInput()">
+                                <option value="W1">Wilayah 1 (Sumatera &amp; Kepulauannya)</option>
+                                <option value="W2" selected>Wilayah 2 (DKI Jakarta, Jabar &amp; Banten)</option>
+                                <option value="W3">Wilayah 3 (Selain Wilayah 1 &amp; 2)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hargaPertanggungan">Harga / Uang Pertanggungan (UP) Kendaraan</label>
+                        <div class="input-group">
+                            <span class="input-prefix">Rp</span>
+                            <input type="text" id="hargaPertanggungan" class="has-prefix" value="250.000.000" oninput="handleCurrencyInput(this); handleSharedInput();">
+                        </div>
+                    </div>
+
+
+                    <p class="sub-label shared-data-note">Data ini digunakan bersama oleh seluruh opsi penawaran.</p>
+                </div>
+            </section>
+
 <section class="card no-print" id="multiOptionCard">
                 <div class="card-header">
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;width:100%">
-                        <h2>Bandingkan Opsi Penawaran</h2>
+                        <h2><span class="step-badge">2</span> Opsi Penawaran</h2>
                         <button type="button" class="btn btn-primary" style="width:auto" onclick="addOfferOption()">＋ Tambah Opsi</button>
                     </div>
                 </div>
@@ -829,7 +901,7 @@
                     <div id="optionTabs" class="option-tabs" role="tablist"></div>
                     <div class="option-panel">
                         <h3 id="optionTitle">Opsi 1</h3>
-                        <p>Buat beberapa skenario rate dan jaminan, lalu bandingkan total preminya.</p>
+                        <p>Data kendaraan dan tertanggung digunakan bersama. Setiap opsi dapat memiliki jaminan, rate, dan penyesuaian premi yang berbeda.</p>
                         <div class="option-actions">
                             <button type="button" class="btn btn-outline" onclick="duplicateOfferOption()">Duplikat Opsi</button>
                             <button type="button" class="btn btn-outline" onclick="renameOfferOption()">Ubah Nama</button>
@@ -840,25 +912,12 @@
                 </div>
             </section>
 
-            
-            
-            <!-- LANGKAH 1: DATA KENDARAAN & PERTANGGUNGAN -->
-            <section class="card" id="sectionVehicle">
+
+            <section class="card" id="sectionCoverage">
                 <div class="card-header">
-                    <h2><span class="step-badge">1</span> Data Kendaraan &amp; Pertanggungan Utama</h2>
+                    <h2><span class="step-badge">3</span> Jaminan Utama &amp; Rate Dasar</h2>
                 </div>
                 <div class="card-body">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="namaTertanggung">Nama Tertanggung <span style="font-weight:400; color:#64748b;">(Opsional)</span></label>
-                            <input type="text" id="namaTertanggung" placeholder="Contoh: Bpk. Budi Santoso" oninput="calculateAll()">
-                        </div>
-                        <div class="form-group">
-                            <label for="merkKendaraan">Merk / Tipe / Tahun <span style="font-weight:400; color:#64748b;">(Opsional)</span></label>
-                            <input type="text" id="merkKendaraan" placeholder="Contoh: Toyota Avanza G 2024" oninput="calculateAll()">
-                        </div>
-                    </div>
-
                     <div class="form-group">
                         <label>Jenis Pertanggungan (Coverage)</label>
                         <div class="radio-pills">
@@ -876,35 +935,6 @@
                                     <span class="sub-label">Kerusakan &ge;75% atau hilang</span>
                                 </label>
                             </div>
-                        </div>
-                    </div>
-
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="vehicleType">Jenis Kendaraan</label>
-                            <select id="vehicleType" onchange="calculateAll()">
-                                <option value="NON_BUS_TRUK">Non Bus &amp; Non Truk (Mobil Penumpang)</option>
-                                <option value="TRUK_PICKUP">Truk &amp; Pick-Up (Kategori 6)</option>
-                                <option value="BUS">Bus (Kategori 7)</option>
-                                <option value="RODA_2">Kendaraan Roda 2 / Motor (Kategori 8)</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="region">Wilayah Plat Nomor</label>
-                            <select id="region" onchange="calculateAll()">
-                                <option value="W1">Wilayah 1 (Sumatera &amp; Kepulauannya)</option>
-                                <option value="W2" selected>Wilayah 2 (DKI Jakarta, Jabar &amp; Banten)</option>
-                                <option value="W3">Wilayah 3 (Selain Wilayah 1 &amp; 2)</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="hargaPertanggungan">Harga / Uang Pertanggungan (UP) Kendaraan</label>
-                        <div class="input-group">
-                            <span class="input-prefix">Rp</span>
-                            <input type="text" id="hargaPertanggungan" class="has-prefix" value="250.000.000" oninput="handleCurrencyInput(this); calculateAll();">
                         </div>
                     </div>
 
@@ -955,13 +985,14 @@
                             <div id="customRateWarning" class="alert-warning" style="display:none;"></div>
                         </div>
                     </div>
+                
                 </div>
             </section>
 
             <!-- LANGKAH 2: PERLUASAN JAMINAN (RIDERS) -->
             <section class="card" id="sectionRiders">
                 <div class="card-header">
-                    <h2><span class="step-badge">2</span> Perluasan Jaminan (Opsional)</h2>
+                    <h2><span class="step-badge">3</span> Perluasan Jaminan (Opsional)</h2>
                 </div>
                 <div class="card-body">
 
@@ -1147,7 +1178,7 @@
             <!-- LOADING MANUAL / OPTIONAL -->
             <section class="card no-print" id="sectionAdjustments">
                 <div class="card-header">
-                    <h2><span class="step-badge">3</span> Loading Tambahan (Opsional)</h2><button type="button" class="collapse-toggle" onclick="toggleOptionalCard(this)" aria-expanded="false" aria-controls="loadingAdvancedBody">Atur</button>
+                    <h2><span class="step-badge">4</span> Loading Tambahan (Opsional)</h2><button type="button" class="collapse-toggle" onclick="toggleOptionalCard(this)" aria-expanded="false" aria-controls="loadingAdvancedBody">Atur</button>
                 </div>
                 <div class="card-body" id="loadingAdvancedBody" hidden>
                     <p class="sub-label" style="margin-bottom:14px;">Loading usia mengikuti Excel: untuk Comprehensive, kendaraan di atas 5 tahun mendapat tambahan 5% dari rate dasar per tahun kelebihan usia. Loading Claim dan Cat Khusus tetap diisi manual berdasarkan UP.</p>
@@ -1155,7 +1186,7 @@
                         <div class="form-group">
                             <label for="umurKendaraan">Usia Kendaraan (Tahun)</label>
                             <div class="input-group">
-                                <input type="number" id="umurKendaraan" value="5" min="0" step="1" oninput="calculateAll()">
+                                <input type="number" id="umurKendaraan" value="5" min="0" step="1" oninput="handleSharedInput()">
                                 <span class="input-suffix">Tahun</span>
                             </div>
                             <span class="sub-label">Usia sampai 5 tahun: tanpa loading. Di atas 5 tahun: 5% dari rate dasar per tahun.</span>
@@ -1179,9 +1210,9 @@
             </section>
 
             <!-- LANGKAH 3: BIAYA ADMINISTRASI & PENYESUAIAN -->
-            <section class="card no-print">
+            <section class="card no-print" id="sectionAdmin">
                 <div class="card-header">
-                    <h2><span class="step-badge">3</span> Biaya Administrasi &amp; Penyesuaian (Opsional)</h2><button type="button" class="collapse-toggle" onclick="toggleOptionalCard(this)" aria-expanded="false" aria-controls="adminAdvancedBody">Atur</button>
+                    <h2><span class="step-badge">4</span> Biaya Administrasi &amp; Penyesuaian (Opsional)</h2><button type="button" class="collapse-toggle" onclick="toggleOptionalCard(this)" aria-expanded="false" aria-controls="adminAdvancedBody">Atur</button>
                 </div>
                 <div class="card-body" id="adminAdvancedBody" hidden>
                     <div class="form-grid">
@@ -1206,33 +1237,33 @@
             <!-- DATA SURAT PENAWARAN -->
             <section class="card no-print" id="sectionOffer">
                 <div class="card-header">
-                    <h2><span class="step-badge">4</span> Data Surat Penawaran</h2>
+                    <h2><span class="step-badge">5</span> Data Surat Penawaran</h2>
                 </div>
                 <div class="card-body">
                     <div class="form-grid">
                         <div class="form-group">
                             <label for="offerCity">Kota Surat</label>
-                            <input type="text" id="offerCity" value="Jakarta" oninput="calculateAll()">
+                            <input type="text" id="offerCity" value="Jakarta" oninput="handleSharedInput()">
                         </div>
                         <div class="form-group">
                             <label for="offerDate">Tanggal Surat</label>
-                            <input type="text" id="offerDate" oninput="calculateAll()" placeholder="Contoh: 11 Desember 2026">
+                            <input type="text" id="offerDate" oninput="handleSharedInput()" placeholder="Contoh: 11 Desember 2026">
                         </div>
                         <div class="form-group">
                             <label for="offerRecipient">Kepada Yth.</label>
-                            <input type="text" id="offerRecipient" placeholder="Nama penerima penawaran" oninput="calculateAll()">
+                            <input type="text" id="offerRecipient" placeholder="Nama penerima penawaran" oninput="handleSharedInput()">
                         </div>
                         <div class="form-group">
                             <label for="offerRecipientTitle">Sapaan / Jabatan</label>
-                            <input type="text" id="offerRecipientTitle" value="Bapak/Ibu" oninput="calculateAll()">
+                            <input type="text" id="offerRecipientTitle" value="Bapak/Ibu" oninput="handleSharedInput()">
                         </div>
                         <div class="form-group">
                             <label for="offerPhone">Nomor Telepon / WhatsApp</label>
-                            <input type="text" id="offerPhone" value="021-7373380 / 0889 300 8000" oninput="calculateAll()">
+                            <input type="text" id="offerPhone" value="021-7373380 / 0889 300 8000" oninput="handleSharedInput()">
                         </div>
                         <div class="form-group">
                             <label for="offerSigner">Nama Petugas / Penanda Tangan</label>
-                            <input type="text" id="offerSigner" value="Putra" oninput="calculateAll()">
+                            <input type="text" id="offerSigner" value="Putra" oninput="handleSharedInput()">
                         </div>
                     </div>
                     <p class="sub-label">Data ini akan tampil pada surat penawaran yang dicetak. Kosongkan nama penerima jika belum ditentukan.</p>
@@ -1245,9 +1276,11 @@
             <!-- TABEL REFERENSI TARIF -->
             <section class="card no-print">
                 <div class="card-header">
-                    <h2>📊 Tabel Referensi Rate Dasar (<span id="refTableTitle">Comprehensive</span>)</h2>
+                    <h2>📊 Referensi Tarif Dasar</h2>
+                    <button type="button" class="collapse-toggle" onclick="toggleOptionalCard(this)" aria-expanded="false" aria-controls="referenceRateBody">Lihat tabel</button>
                 </div>
-                <div class="card-body">
+                <div class="card-body" id="referenceRateBody" hidden>
+                    <p style="font-size:0.82rem;color:#64748b;margin-bottom:10px;">Tarif di bawah merupakan referensi untuk kategori dan wilayah kendaraan yang dipilih.</p>
                     <p style="font-size:0.82rem; color:#64748b; margin-bottom:8px;">
                         Baris yang disorot merah adalah kategori yang aktif berdasarkan pilihan Anda saat ini.
                     </p>
@@ -2012,7 +2045,7 @@
             document.getElementById('loadingClaim').value = '0';
             document.getElementById('loadingCatKhusus').value = '0';
 
-            calculateAll();
+            handleSharedInput();
             showToast('🔄 Form kalkulator telah di-reset.');
         }
 
@@ -2039,32 +2072,73 @@
         let optionSequence = 1;
         let restoringOfferOption = false;
 
+        // Data tertanggung/kendaraan dan data surat digunakan bersama oleh semua opsi.
+        const SHARED_OPTION_FIELD_IDS = new Set([
+            'namaTertanggung', 'merkKendaraan', 'vehicleType', 'region',
+            'hargaPertanggungan', 'umurKendaraan', 'offerCity', 'offerDate',
+            'offerRecipient', 'offerRecipientTitle', 'offerPhone', 'offerSigner'
+        ]);
+
         function captureOfferOptionState() {
             const state = {};
-            document.querySelectorAll(OPTION_SELECTOR).forEach((el, index) => {
+            document.querySelectorAll(OPTION_SELECTOR).forEach((el,index) => {
+                if(el.id && SHARED_OPTION_FIELD_IDS.has(el.id)) return;
                 const key = el.id ? 'id:' + el.id : 'index:' + index;
                 state[key] = (el.type === 'radio' || el.type === 'checkbox') ? el.checked : el.value;
             });
             return state;
         }
 
-        function restoreOfferOptionState(state) {
-            restoringOfferOption = true;
-            document.querySelectorAll(OPTION_SELECTOR).forEach((el, index) => {
+        function applyOfferOptionState(state) {
+            document.querySelectorAll(OPTION_SELECTOR).forEach((el,index) => {
+                if(el.id && SHARED_OPTION_FIELD_IDS.has(el.id)) return;
                 const key = el.id ? 'id:' + el.id : 'index:' + index;
-                if (!Object.prototype.hasOwnProperty.call(state, key)) return;
-                if (el.type === 'radio' || el.type === 'checkbox') el.checked = state[key];
+                if(!Object.prototype.hasOwnProperty.call(state,key)) return;
+                if(el.type === 'radio' || el.type === 'checkbox') el.checked = state[key];
                 else el.value = state[key];
             });
-
             const riderIds = ['chkBanjir','chkGempa','chkSrcc','chkTeror','chkTjh','chkPa','chkTjhPass'];
             const riderBoxes = ['boxBanjir','boxGempa','boxSrcc','boxTeror','boxTjh','boxPa','boxTjhPass'];
-            riderIds.forEach((id, index) => {
-                const checkbox = document.getElementById(id);
-                if (checkbox) toggleRider(riderBoxes[index], checkbox.checked);
+            riderIds.forEach((id,index) => {
+                const checkbox=document.getElementById(id);
+                if(checkbox) toggleRider(riderBoxes[index],checkbox.checked);
             });
             toggleCustomRate();
-            restoringOfferOption = false;
+        }
+
+        function restoreOfferOptionState(state) {
+            restoringOfferOption=true;
+            applyOfferOptionState(state);
+            restoringOfferOption=false;
+            calculateAll();
+            renderOfferOptionTabs();
+        }
+
+        // Jika data bersama berubah, hitung ulang semua opsi dengan UP, wilayah,
+        // jenis kendaraan, usia kendaraan, dan detail tertanggung yang sama.
+        function handleSharedInput() {
+            if(restoringOfferOption || !offerOptions.length) {
+                calculateAll();
+                return;
+            }
+            const currentId=activeOfferOptionId;
+            calculateAll();
+            const activeState=captureOfferOptionState();
+            const optionsToRefresh=[...offerOptions];
+
+            restoringOfferOption=true;
+            optionsToRefresh.forEach(option => {
+                activeOfferOptionId=option.id;
+                applyOfferOptionState(option.state);
+                calculateAll();
+                option.state=captureOfferOptionState();
+                option.data=window.currentOfferData ? JSON.parse(JSON.stringify(window.currentOfferData)) : null;
+                option.whatsapp=lastCalculationSummaryText;
+            });
+
+            activeOfferOptionId=currentId;
+            applyOfferOptionState(activeState);
+            restoringOfferOption=false;
             calculateAll();
             renderOfferOptionTabs();
         }
@@ -2272,10 +2346,12 @@
             setActiveQuotationStep(sectionId);
         }
         function setActiveQuotationStep(sectionId) {
+            const stepForSection={sectionRiders:'sectionCoverage',sectionAdmin:'sectionAdjustments'};
+            const activeTarget=stepForSection[sectionId]||sectionId;
             document.querySelectorAll('.step-link').forEach(button => {
-                const active = button.dataset.stepTarget === sectionId;
-                button.classList.toggle('active', active);
-                if (active) button.setAttribute('aria-current', 'step');
+                const active=button.dataset.stepTarget===activeTarget;
+                button.classList.toggle('active',active);
+                if(active)button.setAttribute('aria-current','step');
                 else button.removeAttribute('aria-current');
             });
         }
@@ -2308,7 +2384,7 @@
                         .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
                     if (visible) setActiveQuotationStep(visible.target.id);
                 }, {rootMargin:'-12% 0px -68% 0px',threshold:[0,.15,.4,.7]});
-                ['sectionVehicle','sectionRiders','sectionAdjustments','sectionOffer'].forEach(id => {
+                ['sectionVehicle','multiOptionCard','sectionCoverage','sectionRiders','sectionAdjustments','sectionAdmin','sectionOffer'].forEach(id => {
                     const section = document.getElementById(id);
                     if (section) observer.observe(section);
                 });
