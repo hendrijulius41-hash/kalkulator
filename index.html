@@ -2022,7 +2022,7 @@
             const rows=['<tr><td>'+cover+'</td><td>:</td><td>'+formatPercent(totalRate)+' x '+formatRupiah(d.up)+',-</td><td>= '+formatRupiah(basePremium)+',-</td></tr>'];
             (d.ridersSummary||[]).filter(x=>x.title!=='Loading Usia Kendaraan').forEach(x=>rows.push('<tr><td>'+escapeOfferText(x.title)+'</td><td>:</td><td>'+escapeOfferText(x.desc||'')+'</td><td>= '+formatRupiah(x.premi)+',-</td></tr>'));
             const body=root.querySelector('#letterPremiumRows');if(body)body.innerHTML=rows.join('');
-            setText('letterSubtotal',formatRupiah(d.subtotal)+',-');setText('letterDiscountLabel','Diskon '+String(d.discountPct).replace('.',',')+'%');
+            setText('letterSubtotal','= '+formatRupiah(d.subtotal)+',-');setText('letterDiscountLabel','Diskon '+String(d.discountPct).replace('.',',')+'%');
             setText('letterDiscountAmount',formatRupiah(d.discountAmount)+',-');setText('letterAdmin',formatRupiah(d.adminFee)+',-');setText('letterNettTotal',formatRupiah(d.grandTotal)+',-');
             setText('letterSigner',d.offerSigner);setText('letterPhone',d.offerPhone);setText('letterWhatsapp',d.offerWhatsapp);setText('letterEmail',d.offerEmail);
             const title=root.querySelector('.renewal-title');if(title&&optionName){const x=document.createElement('div');x.className='renewal-option-name';x.textContent=optionName;title.appendChild(x);}
