@@ -700,6 +700,19 @@
                 position: static;
             }
         }
+        /* Multi opsi penawaran */
+        .option-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+        .option-tab{border:1px solid var(--border);background:#fff;color:var(--secondary);padding:8px 13px;border-radius:8px;cursor:pointer;font-weight:700}
+        .option-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+        .option-panel{border:1px solid var(--border-light);border-radius:10px;padding:14px;background:#fff}
+        .option-panel h3{font-size:1rem;margin-bottom:5px}
+        .option-panel p{color:var(--text-muted);font-size:.82rem;margin-bottom:12px}
+        .option-actions{display:flex;gap:8px;flex-wrap:wrap}
+        .option-actions .btn{flex:1;min-width:120px}
+        .option-total{font-weight:800;font-size:1.05rem;color:var(--primary)}
+        .offer-option{page-break-after:always;page-break-inside:avoid}
+        .offer-option:last-child{page-break-after:auto}
+        .offer-option-title{font-size:1.05em;font-weight:700;margin:0 0 8px}
     </style>
 </head>
 <body>
@@ -1119,6 +1132,27 @@
                 </div>
             </section>
 
+            <section class="card no-print" id="multiOptionCard">
+                <div class="card-header">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;width:100%">
+                        <h2>🗂️ Opsi Penawaran</h2>
+                        <button type="button" class="btn btn-primary" style="width:auto" onclick="addOfferOption()">＋ Tambah Opsi</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="optionTabs" class="option-tabs" role="tablist"></div>
+                    <div class="option-panel">
+                        <h3 id="optionTitle">Opsi 1</h3>
+                        <p>Pilih opsi untuk mengubah perhitungan premi secara terpisah.</p>
+                        <div class="option-actions">
+                            <button type="button" class="btn btn-outline" onclick="duplicateOfferOption()">Duplikat Opsi</button>
+                            <button type="button" class="btn btn-outline" onclick="renameOfferOption()">Ubah Nama</button>
+                            <button type="button" class="btn btn-outline" onclick="removeOfferOption()">Hapus Opsi</button>
+                        </div>
+                    </div>
+                    <div id="optionTotals" style="margin-top:14px"></div>
+                </div>
+            </section>
             <!-- TABEL REFERENSI TARIF -->
             <section class="card no-print">
                 <div class="card-header">
@@ -1716,6 +1750,8 @@
                 offerPhone: document.getElementById('offerPhone')?.value || '',
                 offerSigner: document.getElementById('offerSigner')?.value || 'Petugas'
             };
+            syncOfferOption();
+            renderOfferOptionTabs();
         }
 
         // 6. RENDER TABEL REFERENSI DINAMIS
@@ -1786,6 +1822,8 @@
 
         function generateOfferLetter() {
             calculateAll();
+            const options = collectOfferOptions();
+            if (options.length > 1) { printMultipleOfferLetters(options); return; }
             const d = window.currentOfferData;
             if (!d || !d.up) { showToast('Masukkan harga pertanggungan terlebih dahulu.'); return; }
             const today = new Date();
@@ -1830,8 +1868,12 @@
         }
 
         function copyToWhatsApp() {
+            const options = collectOfferOptions();
+            const textToCopy = options.length > 1
+                ? options.map(option => '*' + option.name + '*\n' + (option.whatsapp || '')).join('\n\n----------------------------------------\n\n')
+                : lastCalculationSummaryText;
             const tempTextarea = document.createElement('textarea');
-            tempTextarea.value = lastCalculationSummaryText;
+            tempTextarea.value = textToCopy;
             document.body.appendChild(tempTextarea);
             tempTextarea.select();
             try {
@@ -1899,9 +1941,244 @@
             showToast('📥 File HTML sedang diunduh!');
         }
 
+
+        // Multi opsi menyimpan snapshot form masing-masing. Semua premi tetap dihitung
+        // melalui calculateAll() yang sudah ada agar rumus lama tidak berubah.
+        const OPTION_SELECTOR = '.left-column input, .left-column select';
+        let offerOptions = [];
+        let activeOfferOptionId = null;
+        let optionSequence = 1;
+        let restoringOfferOption = false;
+
+        function captureOfferOptionState() {
+            const state = {};
+            document.querySelectorAll(OPTION_SELECTOR).forEach((el, index) => {
+                const key = el.id ? 'id:' + el.id : 'index:' + index;
+                state[key] = (el.type === 'radio' || el.type === 'checkbox') ? el.checked : el.value;
+            });
+            return state;
+        }
+
+        function restoreOfferOptionState(state) {
+            restoringOfferOption = true;
+            document.querySelectorAll(OPTION_SELECTOR).forEach((el, index) => {
+                const key = el.id ? 'id:' + el.id : 'index:' + index;
+                if (!Object.prototype.hasOwnProperty.call(state, key)) return;
+                if (el.type === 'radio' || el.type === 'checkbox') el.checked = state[key];
+                else el.value = state[key];
+            });
+
+            const riderIds = ['chkBanjir','chkGempa','chkSrcc','chkTeror','chkTjh','chkPa','chkTjhPass'];
+            const riderBoxes = ['boxBanjir','boxGempa','boxSrcc','boxTeror','boxTjh','boxPa','boxTjhPass'];
+            riderIds.forEach((id, index) => {
+                const checkbox = document.getElementById(id);
+                if (checkbox) toggleRider(riderBoxes[index], checkbox.checked);
+            });
+            toggleCustomRate();
+            restoringOfferOption = false;
+            calculateAll();
+            renderOfferOptionTabs();
+        }
+
+        function activeOfferOption() {
+            return offerOptions.find(option => option.id === activeOfferOptionId);
+        }
+
+        function syncOfferOption() {
+            if (restoringOfferOption || !offerOptions.length) return;
+            const option = activeOfferOption();
+            if (!option) return;
+            option.state = captureOfferOptionState();
+            option.data = window.currentOfferData ? JSON.parse(JSON.stringify(window.currentOfferData)) : null;
+            option.whatsapp = lastCalculationSummaryText;
+        }
+
+        function renderOfferOptionTabs() {
+            const tabs = document.getElementById('optionTabs');
+            if (!tabs) return;
+            tabs.innerHTML = '';
+            offerOptions.forEach(option => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'option-tab' + (option.id === activeOfferOptionId ? ' active' : '');
+                button.textContent = option.name;
+                button.setAttribute('role', 'tab');
+                button.setAttribute('aria-selected', option.id === activeOfferOptionId ? 'true' : 'false');
+                button.onclick = () => switchOfferOption(option.id);
+                tabs.appendChild(button);
+            });
+
+            const active = activeOfferOption();
+            document.getElementById('optionTitle').textContent = active ? active.name : 'Opsi Penawaran';
+            document.getElementById('optionTotals').innerHTML = offerOptions.map(option =>
+                '<div class="summary-row"><div class="label"><strong>' + escapeOfferText(option.name) +
+                '</strong></div><div class="value option-total">' +
+                (option.data ? formatRupiah(option.data.grandTotal) : '—') + '</div></div>'
+            ).join('');
+        }
+
+        function switchOfferOption(id) {
+            if (id === activeOfferOptionId) return;
+            syncOfferOption();
+            const option = offerOptions.find(item => item.id === id);
+            if (!option) return;
+            activeOfferOptionId = id;
+            restoreOfferOptionState(option.state);
+        }
+
+        function addOfferOption() {
+            syncOfferOption();
+            const source = activeOfferOption();
+            if (!source) return;
+            const id = 'offer-option-' + (++optionSequence);
+            offerOptions.push({
+                id,
+                name: 'Opsi ' + (offerOptions.length + 1),
+                state: JSON.parse(JSON.stringify(source.state)),
+                data: source.data ? JSON.parse(JSON.stringify(source.data)) : null,
+                whatsapp: source.whatsapp || ''
+            });
+            activeOfferOptionId = id;
+            renderOfferOptionTabs();
+            showToast('Opsi baru ditambahkan. Ubah pengaturan premi pada form kalkulator.');
+        }
+
+        function duplicateOfferOption() {
+            addOfferOption();
+        }
+
+        function renameOfferOption() {
+            const option = activeOfferOption();
+            if (!option) return;
+            const name = prompt('Nama opsi:', option.name);
+            if (name && name.trim()) {
+                option.name = name.trim();
+                renderOfferOptionTabs();
+            }
+        }
+
+        function removeOfferOption() {
+            if (offerOptions.length <= 1) {
+                showToast('Minimal harus ada satu opsi.');
+                return;
+            }
+            const option = activeOfferOption();
+            if (!option || !confirm('Hapus ' + option.name + '?')) return;
+            const index = offerOptions.findIndex(item => item.id === activeOfferOptionId);
+            offerOptions.splice(index, 1);
+            const next = offerOptions[Math.max(0, index - 1)];
+            activeOfferOptionId = next.id;
+            restoreOfferOptionState(next.state);
+        }
+
+        function initializeOfferOptions() {
+            offerOptions = [{
+                id: 'offer-option-1',
+                name: 'Opsi 1',
+                state: captureOfferOptionState(),
+                data: null,
+                whatsapp: ''
+            }];
+            activeOfferOptionId = 'offer-option-1';
+            calculateAll();
+            syncOfferOption();
+            renderOfferOptionTabs();
+        }
+
+        function collectOfferOptions() {
+            syncOfferOption();
+            return offerOptions.map(option => ({
+                ...option,
+                data: option.data ? JSON.parse(JSON.stringify(option.data)) : null
+            }));
+        }
+
+        function printMultipleOfferLetters(options) {
+            const usable = options.filter(option => option.data && option.data.up > 0);
+            if (!usable.length) {
+                showToast('Masukkan harga pertanggungan terlebih dahulu.');
+                return;
+            }
+
+            const base = document.getElementById('offerLetter');
+            const template = base.innerHTML;
+            const fragment = document.createDocumentFragment();
+
+            usable.forEach(option => {
+                const data = option.data;
+                const page = document.createElement('section');
+                page.className = 'offer-option';
+                page.innerHTML = template;
+                page.querySelector('.offer-head').insertAdjacentHTML(
+                    'afterend',
+                    '<h2 class="offer-option-title">' + escapeOfferText(option.name) + '</h2>'
+                );
+                page.querySelector('#offerDateLine').textContent =
+                    (data.offerCity || 'Jakarta') + ', ' + (data.offerDate.trim() ||
+                    new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' }));
+                page.querySelector('#offerRecipientLine').textContent =
+                    data.offerRecipient.trim() ? data.offerRecipientTitle + ' ' + data.offerRecipient.trim() : 'Calon Tertanggung';
+                page.querySelector('#offerVehicle').textContent = data.clientCar || '-';
+                page.querySelector('#offerUP').textContent = formatRupiah(data.up) + ',-';
+                page.querySelector('#offerCoverage').textContent = data.coverageType === 'COMPREHENSIVE'
+                    ? 'Simas Mobil Jaminan Comprehensive'
+                    : 'Simas Mobil Jaminan Total Loss Only (TLO)';
+
+                const ageItem = data.ridersSummary.find(item => item.title === 'Loading Usia Kendaraan');
+                const agePremium = ageItem ? ageItem.premi : 0;
+                const totalRate = data.selectedBaseRate + (data.up ? (agePremium / data.up) * 100 : 0);
+                page.querySelector('#offerRate').textContent = formatPercent(totalRate);
+                page.querySelector('#offerContact').textContent = data.offerPhone || '-';
+                page.querySelector('#offerSignerLine').textContent = data.offerSigner || 'Petugas';
+
+                const guarantees = [data.coverageType === 'COMPREHENSIVE' ? 'Comprehensive' : 'Total Loss Only (TLO)'];
+                data.ridersSummary.forEach(item => guarantees.push(
+                    item.title + (item.title.includes('TJH') ? ' (' + item.desc + ')' : '')
+                ));
+                if (data.chkBanjir || data.chkGempa) {
+                    guarantees.push('Risiko sendiri perluasan Banjir / Gempa: 10% dari klaim yang disetujui, minimum Rp 500.000,- per kejadian.');
+                }
+                page.querySelector('#offerGuarantees').innerHTML =
+                    guarantees.map(item => '<li>' + escapeOfferText(item) + '</li>').join('');
+
+                const rows = [];
+                rows.push('<tr><td>' +
+                    (data.coverageType === 'COMPREHENSIVE' ? 'Comprehensive' : 'Total Loss Only (TLO)') +
+                    '</td><td>:</td><td>' + formatPercent(totalRate) + ' × ' + formatRupiah(data.up) +
+                    '</td><td>= ' + formatRupiah(data.basePremi + agePremium) + '</td></tr>');
+                data.ridersSummary.filter(item => item.title !== 'Loading Usia Kendaraan').forEach(item => {
+                    rows.push('<tr><td>' + escapeOfferText(item.title) + '</td><td>:</td><td>' +
+                        escapeOfferText(item.desc || '') + '</td><td>= ' + formatRupiah(item.premi) + '</td></tr>');
+                });
+                page.querySelector('#offerPremiumRows').innerHTML = rows.join('');
+
+                const totals = ['<tr class="offer-total"><td colspan="3">Total Premi Sebelum biaya admin</td><td>= ' +
+                    formatRupiah(data.subtotal) + '</td></tr>'];
+                if (data.discountPct > 0) totals.push('<tr><td colspan="3">Diskon (' +
+                    data.discountPct.toLocaleString('id-ID') + '%)</td><td>= - ' +
+                    formatRupiah(data.discountAmount) + '</td></tr>');
+                if (data.adminFee > 0) totals.push('<tr><td colspan="3">Biaya Administrasi</td><td>= ' +
+                    formatRupiah(data.adminFee) + '</td></tr>');
+                totals.push('<tr class="offer-total"><td colspan="3">Total Premi</td><td>= ' +
+                    formatRupiah(data.grandTotal) + '</td></tr>');
+                page.querySelector('#offerPremiumTotals').innerHTML = totals.join('');
+                fragment.appendChild(page);
+            });
+
+            base.innerHTML = '';
+            base.appendChild(fragment);
+            document.body.classList.add('print-offer');
+            window.print();
+            setTimeout(() => {
+                document.body.classList.remove('print-offer');
+                base.innerHTML = template;
+            }, 1200);
+        }
+
         // Inisialisasi saat halaman pertama kali dibuka
         window.onload = function() {
             calculateAll();
+            initializeOfferOptions();
         };
     </script>
 </body>
